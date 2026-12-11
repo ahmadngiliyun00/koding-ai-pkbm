@@ -436,10 +436,12 @@ switch ($action) {
         }
         [$rank, $of] = $player !== null ? rankOf($db['players'], $pid) : [0, count($db['players'])];
         $gscore = 0;
+        $grank = 0;
         if ($player !== null && ($player['group'] ?? 0) > 0) {
-            foreach (groupScores($db['players']) as $gs) {
+            foreach (groupScores($db['players']) as $gi => $gs) {
                 if ($gs['g'] === $player['group']) {
                     $gscore = $gs['score'];
+                    $grank = $gi + 1;
                 }
             }
         }
@@ -451,7 +453,7 @@ switch ($action) {
             'score' => $player['score'] ?? 0,
             'name' => $player['name'] ?? '',
             'group' => $player['group'] ?? 0,
-            'gscore' => $gscore,
+            'gscore' => $gscore, 'grank' => $grank,
             'rank' => $rank, 'of' => $of,
             'mode' => $db['mode'], 'code' => $db['code'], 'count' => count($db['players']),
             'used' => array_values(array_unique($used)),

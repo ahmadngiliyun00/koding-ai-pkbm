@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Remote Kak Ilyun</title>
+<title>Remote Mas Ilyun</title>
 <style>
 @font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -26,6 +26,9 @@
 .hl-g{background-image:linear-gradient(rgba(21,128,61,.3),rgba(21,128,61,.3))}
 .hl-b{background-image:linear-gradient(rgba(29,78,216,.3),rgba(29,78,216,.3))}
 .hl-o{background-image:linear-gradient(rgba(249,115,22,.4),rgba(249,115,22,.4))}
+.blk{display:inline-flex;align-items:center;gap:.35em;padding:.16em .75em;border-radius:.55em;font:700 .86em/1.2 var(--body);color:var(--navy);border:2px solid rgba(11,27,58,.35);vertical-align:middle;margin:.12em .1em}
+.blk.e{background:#FFBF00}.blk.m{background:#4C97FF}.blk.l{background:#9966FF;color:#fff}.blk.c{background:#FFAB19}
+.blk .flag{width:1.25em;height:1.25em;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -94,6 +97,13 @@ h4{margin:14px 0 8px;font:700 14px var(--body);letter-spacing:.08em;text-transfo
 .msgrow{display:none;gap:8px;margin-bottom:12px}
 .msgrow.on{display:flex}
 .msgrow .btn{min-height:52px;flex-direction:row;padding:0 18px}
+.seg2{display:flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg2 button{flex:1;min-height:48px;border:0;background:#fff;font:700 16px var(--body);color:var(--text)}
+.seg2 button.on{background:var(--navy);color:#fff}
+.holding2 .ring{opacity:1}.holding2 .ring circle{stroke-dashoffset:0;transition:stroke-dashoffset 2s linear}
+.mg{display:flex;align-items:center;gap:8px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:6px 8px 6px 12px;font-weight:700;margin-bottom:6px}
+.mg span{flex:1}
+.mg .btn{min-height:48px;min-width:48px;flex-direction:row;padding:0 10px;font-size:17px}
 #toast{position:fixed;left:50%;bottom:calc(200px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:999px;padding:10px 20px;font-weight:700;font-size:16px;display:none;z-index:9}
 #toast.on{display:block}
 </style>
@@ -106,8 +116,13 @@ h4{margin:14px 0 8px;font:700 14px var(--body);letter-spacing:.08em;text-transfo
 <symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol>
 <symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+<symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol>
+<symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol>
 <symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol>
+<symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
 <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></symbol>
 <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol>
 <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></symbol>
@@ -124,6 +139,7 @@ h4{margin:14px 0 8px;font:700 14px var(--body);letter-spacing:.08em;text-transfo
 <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6" /> <path d="m8 6-6 6 6 6" /></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /></symbol>
 <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6" /> <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
 <symbol id="i-text" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M15 12H3" /> <path d="M17 19H3" /></symbol>
 <symbol id="i-laptop" viewBox="0 0 24 24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z" /> <path d="M20.054 15.987H3.946" /></symbol>
 </svg>
@@ -142,16 +158,24 @@ h4{margin:14px 0 8px;font:700 14px var(--body);letter-spacing:.08em;text-transfo
       <button class="btn alt" data-cmd="pulse" id="b-pulse"><svg class="ic" aria-hidden="true"><use href="#i-circle-help"/></svg><span>Cek paham</span></button>
       <button class="btn alt" id="b-msg"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg><span>Pesan ke siswa</span></button>
       <button class="btn alt" data-cmd="lock" id="b-lock"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span>Kunci jawaban</span></button>
+      <button class="btn alt" data-cmd="timerreset"><svg class="ic" aria-hidden="true"><use href="#i-rotate-ccw"/></svg><span>Timer atur ulang</span></button>
+      <button class="btn alt" data-cfg="mute" id="b-mute"><svg class="ic" aria-hidden="true"><use href="#i-volume-2"/></svg><span>Suara deck</span></button>
+      <button class="btn alt" data-cfg="bg" id="b-bg"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg><span>Latar bergerak</span></button>
     </div>
     <div class="msgrow" id="msgrow"><input id="msgtext" maxlength="80" placeholder="Pesan singkat (maks 80 huruf)"><button class="btn" id="msgsend">Kirim</button></div>
     <div class="card modecard"><div class="t"><b>Mode HP siswa</b><span id="modetxt">-</span></div><button class="btn" id="modebtn">-</button></div>
     <div class="card"><small>Alamat dan kode sesi</small><div style="display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap"><span class="codeb" id="code">----</span><button class="btn alt" id="copy" style="flex-direction:row;min-height:52px;padding:0 16px"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Salin tautan</span></button></div></div>
     <div class="card" id="heldcard" style="display:none"><small>Kata tertahan, perlu disetujui</small><div class="held" id="held" style="margin-top:8px"></div></div>
-    <button class="btn alt" id="newsess" style="width:100%;flex-direction:row;margin-bottom:12px"><svg class="ic" aria-hidden="true"><use href="#i-refresh-cw"/></svg><span>Mulai sesi baru</span></button>
+    <div class="card" id="wordcard" style="display:none"><small>Kata di slide ini (ketuk untuk lihat penyebut)</small><div class="held" id="wlist" style="margin-top:8px"></div><p id="wby" style="margin-top:8px;font-weight:600"></p></div>
+    <div class="card"><small>Sesi dan data</small>
+      <div class="seg2" id="labelseg" style="margin:8px 0"><button data-label="latihan">Latihan</button><button data-label="acara">Acara</button></div>
+      <div class="grid2" style="margin:0"><button class="btn alt" data-exp="json"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Unduh data (JSON)</span></button><button class="btn alt" data-exp="jawaban"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Jawaban (CSV)</span></button><button class="btn alt" data-exp="umpan-balik"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Umpan balik (CSV)</span></button><button class="btn alt" data-exp="kata"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Kata (CSV)</span></button></div>
+      <button class="btn alt" data-hold2 id="newsess" style="width:100%;flex-direction:row;margin:10px 0 0;position:relative"><svg class="ring" viewBox="0 0 56 56"><circle cx="28" cy="28" r="25"/></svg><svg class="ic" aria-hidden="true"><use href="#i-refresh-cw"/></svg><span>Tahan 2 detik: arsipkan lalu sesi baru</span></button>
+      <button class="btn alt" id="wipe" style="width:100%;flex-direction:row;margin:10px 0 0;min-height:44px;font-size:14px;color:#9A3412"><svg class="ic" aria-hidden="true"><use href="#i-trash-2"/></svg><span>Hapus semua data sesi (ketik HAPUS)</span></button></div>
   </section>
 
   <section class="panel" id="p-q"><div class="list" id="qlist"><p>Belum ada pertanyaan.</p></div></section>
-  <section class="panel" id="p-pl"><h4>Peringkat kelompok</h4><div class="list" id="glist"></div><h4>Peserta, poin bonus +10</h4><div class="list" id="plist"></div></section>
+  <section class="panel" id="p-pl"><h4 id="mh">Kemajuan misi dan kembali dari jeda</h4><div class="list" id="mlist"></div><h4>Jawaban manual per kelompok (A, B, C)</h4><div class="list" id="manual"></div><h4>Peringkat kelompok</h4><div class="list" id="glist"></div><h4>Peserta, poin bonus +10</h4><div class="list" id="plist"></div></section>
   <section class="panel" id="p-rb">
     <h4>Game robot</h4>
     <div class="dpad"><button class="btn alt u" data-cmd="U" aria-label="Atas"><svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg></button><button class="btn alt l" data-cmd="L" aria-label="Kiri"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg></button><button class="btn alt d" data-cmd="D" aria-label="Bawah"><svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg></button><button class="btn alt r" data-cmd="R" aria-label="Kanan"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div>
@@ -170,7 +194,7 @@ const $ = id => document.getElementById(id);
 const key = $("key");
 let sync = null, online = false, fails = 0, seenQ = 0, tab = "ctl", confirmMode = null;
 try{ key.value = sessionStorage.getItem("hostKey") || ""; }catch(e){}
-function toast(t){ const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(()=>e.classList.remove("on"), 1800); }
+function toast(t){ const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(()=>e.classList.remove("on"), t.length>40 ? 3000 : 1800); }
 const buzz = () => { try{ navigator.vibrate(15); }catch(e){} };
 const cid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
@@ -209,6 +233,26 @@ async function pump(){
 function send(body, ok){ queue.push({body:{...body, cid:cid()}, ok}); pump(); }
 function flash(b){ b.classList.add("flash"); setTimeout(()=>b.classList.remove("flash"), 220); }
 
+async function download(fmt){
+  try{
+    const r = await fetch("api.php", {method:"POST", body:JSON.stringify({action:"export", key:key.value, fmt})});
+    if(!r.ok) throw new Error("x");
+    const blob = await r.blob(), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = fmt==="json" ? "db.json" : fmt + ".csv";
+    document.body.append(a); a.click(); a.remove();
+  }catch(e){ toast("Gagal mengunduh"); }
+}
+// Tahan 2 detik untuk sesi baru
+(function(){
+  const b = $("newsess"); let t;
+  const stop = ()=>{ clearTimeout(t); b.classList.remove("holding2"); };
+  b.addEventListener("pointerdown", e=>{
+    e.preventDefault(); b.classList.add("holding2");
+    t = setTimeout(()=>{ b.classList.remove("holding2"); buzz(); send({action:"reset", label: sync ? sync.label : "latihan"}, ()=>toast("Data diarsipkan, sesi baru dimulai")); }, 2000);
+  });
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev, stop));
+  b.addEventListener("contextmenu", e=>e.preventDefault());
+})();
 let lastNav = 0;
 document.addEventListener("click", e=>{
   const b = e.target.closest("button");
@@ -220,6 +264,15 @@ document.addEventListener("click", e=>{
       if(Date.now()-lastNav < 400) return;
       lastNav = Date.now();
     }
+    if(b.dataset.cmd==="next" && sync && sync.slideType==="quiz" && !(sync.revealed || []).includes(sync.qid)){
+      if(!(window.nextArm && Date.now()-window.nextArm < 3000)){
+        window.nextArm = Date.now(); buzz();
+        const lab = "Jawaban belum dibuka (" + sync.answered + " dari " + sync.players.length + " sudah menjawab). Ketuk lagi untuk tetap lanjut";
+        toast(lab); $("toast").style.whiteSpace = "normal"; $("toast").style.maxWidth = "90vw";
+        return;
+      }
+      window.nextArm = 0;
+    }
     buzz(); flash(b);
     send({action:"cmd", cmd:b.dataset.cmd}, ()=>toast("Terkirim"));
   }else if(b.dataset.pid){
@@ -228,6 +281,19 @@ document.addEventListener("click", e=>{
     buzz(); send({action:"pick", id:Number(b.dataset.id), status:b.dataset.pick});
   }else if(b.dataset.approve){
     buzz(); send({action:"approve", text:b.dataset.approve});
+  }else if(b.dataset.cfg && sync){
+    buzz(); const k = b.dataset.cfg, cur = sync.cfg[k]; send({action:"cfg", [k]: !cur}, ()=>toast("Tersimpan"));
+  }else if(b.dataset.exp){
+    buzz(); download(b.dataset.exp);
+  }else if(b.dataset.label){
+    buzz(); send({action:"label", label:b.dataset.label}, ()=>toast("Label sesi: " + b.dataset.label));
+  }else if(b.dataset.man){
+    buzz(); flash(b); const [g, c] = b.dataset.man.split("-"); send({action:"manual", group:Number(g), choice:Number(c)}, ()=>toast("Jawaban Kelompok " + g + " dicatat"));
+  }else if(b.dataset.word){
+    $("wby").textContent = b.dataset.word + ": " + (b.dataset.by || "-");
+  }else if(b.id==="wipe"){
+    const t = window.prompt("Ini menghapus arsip data semua sesi. Ketik HAPUS untuk melanjutkan:");
+    if(t==="HAPUS") send({action:"wipe", confirm:"HAPUS"}, ()=>toast("Arsip dihapus"));
   }
 });
 // Tahan untuk membuka jawaban
@@ -257,11 +323,6 @@ $("copy").onclick = async ()=>{
   const url = new URL(".", location.href).href;
   try{ await navigator.clipboard.writeText(url); toast("Tautan disalin"); }
   catch(e){ window.prompt("Salin tautan ini:", url); }
-};
-$("newsess").onclick = ()=>{
-  if($("newsess").dataset.arm){ send({action:"reset"}, ()=>toast("Sesi baru dimulai")); $("newsess").dataset.arm = ""; $("newsess").lastChild.textContent = "Mulai sesi baru"; return; }
-  $("newsess").dataset.arm = "1"; $("newsess").lastChild.textContent = "Ketuk lagi: hapus peserta dan skor";
-  setTimeout(()=>{ $("newsess").dataset.arm = ""; $("newsess").lastChild.textContent = "Mulai sesi baru"; }, 3500);
 };
 $("modebtn").onclick = ()=>{
   if(!sync) return;
@@ -304,7 +365,7 @@ function draw(s){
   const c = s.cur;
   $("slideno").textContent = c ? (c.i+1) + " dari " + c.n : "-";
   $("title").textContent = c ? c.title : "-";
-  $("stype").textContent = c ? ({hero:"Judul", intro:"Perkenalan", join:"Gabung", split:"Materi", cards:"Materi", quiz:"Kuis", poll:"Polling", word:"Kata", ask:"Kotak pertanyaan", pulse:"Cek paham", game:"Game robot", break:"Istirahat", mission:"Misi praktik", winner:"Juara", end:"Penutup"})[c.type] || "Slide" : "Slide";
+  $("stype").textContent = c ? ({hero:"Judul", intro:"Perkenalan", join:"Gabung", split:"Materi", cards:"Materi", quiz:"Kuis", poll:"Polling", word:"Kata", ask:"Kotak pertanyaan", pulse:"Cek paham", game:"Game robot", break:"Istirahat", mission:"Misi praktik", winner:"Juara", end:"Penutup", flow:"Materi", blocks:"Materi", timeline:"Materi", code:"Demo kode", feedback:"Umpan balik"})[c.type] || "Slide" : "Slide";
   $("pbar").style.width = c ? ((c.i+1)/Math.max(1,c.n)*100) + "%" : "0";
   if(c){ if($("notes").dataset.k!==c.title+c.notes){ $("notes").dataset.k = c.title+c.notes; $("notes").textContent = c.notes || "Tidak ada catatan."; $("notes").scrollTop = 0; } }
   $("pcount").textContent = s.players.length + (s.mode==="laptop" ? " kelompok" : " peserta");
@@ -315,6 +376,33 @@ function draw(s){
   const held = $("held"), hs = JSON.stringify(s.held);
   $("heldcard").style.display = s.held.length ? "block" : "none";
   if(held.dataset.sig!==hs){ held.dataset.sig = hs; held.replaceChildren(...s.held.map(w=>{ const b = document.createElement("button"); b.className = "btn alt"; b.dataset.approve = w; b.textContent = "Setujui: " + w; return b; })); }
+  $("b-mute").classList.toggle("on", !!s.cfg.mute); $("b-mute").lastChild.textContent = s.cfg.mute ? "Suara deck mati" : "Suara deck aktif";
+  $("b-bg").classList.toggle("on", !s.cfg.bg); $("b-bg").lastChild.textContent = s.cfg.bg ? "Latar bergerak aktif" : "Latar bergerak mati";
+  document.querySelectorAll("#labelseg button").forEach(x=>x.classList.toggle("on", x.dataset.label===s.label));
+  const wl = $("wlist"), wsig = JSON.stringify(s.words);
+  $("wordcard").style.display = s.slideType==="word" ? "block" : "none";
+  if(wl.dataset.sig!==wsig){
+    wl.dataset.sig = wsig;
+    wl.replaceChildren(...s.words.map(w=>{ const b = document.createElement("button"); b.className = "btn alt"; b.dataset.word = w.text; b.dataset.by = (w.by || []).join(", "); b.textContent = w.text + " (" + w.n + ")"; return b; }));
+  }
+  const ml = $("mlist"), mg = s.mgroups || {}, msig = JSON.stringify([mg, s.mp, s.back, s.players.length]);
+  if(ml.dataset.sig!==msig){
+    ml.dataset.sig = msig;
+    const rows = [];
+    if(s.slideType==="break") rows.push((() => { const d = document.createElement("div"); d.className = "mg"; const sp = document.createElement("span"); sp.textContent = "Sudah kembali: " + s.back + " dari " + s.players.length; d.append(sp); return d; })());
+    if(s.mp){
+      const d = document.createElement("div"); d.className = "mg"; const sp = document.createElement("span"); sp.textContent = "Tahap ini selesai: " + s.mp.done + " dari " + s.mp.of + " kelompok"; d.append(sp); rows.push(d);
+      Object.keys(mg).forEach(k=>{ const e = document.createElement("div"); e.className = "mg"; const sp2 = document.createElement("span"); sp2.textContent = (k.startsWith("g") ? "Kelompok " + k.slice(1) : "Peserta") + ": tahap " + mg[k].map(x=>x).sort().join(", ") + " selesai"; e.append(sp2); rows.push(e); });
+    }
+    ml.replaceChildren(...rows);
+    if(!rows.length){ const p = document.createElement("p"); p.textContent = "Muncul saat slide misi atau jeda aktif."; ml.append(p); }
+  }
+  const mn = $("manual");
+  if(mn.dataset.sig!==String(s.groups.length)){
+    mn.dataset.sig = String(s.groups.length);
+    mn.replaceChildren(...s.groups.map(g=>{ const d = document.createElement("div"); d.className = "mg"; const sp = document.createElement("span"); sp.textContent = "Kelompok " + g.g; d.append(sp); ["A","B","C"].forEach((l,i)=>{ const b = document.createElement("button"); b.className = "btn alt"; b.dataset.man = g.g + "-" + i; b.textContent = l; d.append(b); }); return d; }));
+    if(!s.groups.length){ const p = document.createElement("p"); p.textContent = "Belum ada kelompok."; mn.append(p); }
+  }
   const unseen = s.questions.filter(q=>q.id>seenQ && q.status==="new").length;
   $("qcnt").textContent = unseen; $("qcnt").classList.toggle("on", unseen>0 && tab!=="q");
   if(tab==="q") { seenQ = Math.max(seenQ, ...s.questions.map(q=>q.id)); }
@@ -340,7 +428,7 @@ async function loop(){
   let delay = 1200;
   if(key.value.length>=6){
     try{
-      const s = await raw({action:"sync", prompt:""});
+      const s = await raw({action:"sync", names:true});
       draw(s); online = true; fails = 0; $("keymsg").textContent = "";
       setConn(true, "Tersambung");
     }catch(e){

@@ -1,35 +1,37 @@
 # Panduan unggah: save.ngiliyun.my.id/koding/
 
-Alamat produksi: `https://save.ngiliyun.my.id/koding/`. Semua tautan di halaman memakai alamat relatif, jadi folder bisa dipindah tanpa mengubah kode.
+Alamat produksi: `https://save.ngiliyun.my.id/koding/`. Semua tautan memakai alamat relatif, jadi folder bisa dipindah tanpa mengubah kode.
 
-## Langkah unggah (CyberPanel)
-1. Di komputer, siapkan folder berisi: `index.html`, `deck.html`, `remote.html`, `api.php`, `.htaccess`, `config.example.php`, dan folder `fonts/`.
-   Jangan unggah: `PROMPT.md`, `PROMPT-v1.1.md`, `CLAUDE.md`, `TEST-REPORT.md`, `config.php` lokal, `data.php` lokal.
-2. Masuk CyberPanel, buka File Manager untuk situs `save.ngiliyun.my.id`, lalu buat folder `koding` di `public_html`.
-3. Unggah semua berkas di atas ke folder `koding`. Bila memakai zip, ekstrak lalu hapus zip-nya.
-4. Salin `config.example.php` menjadi `config.php`, lalu ganti `HOST_KEY` dengan kunci acak (minimal 6 karakter). Jangan memakai kunci contoh.
-5. Pastikan versi PHP situs adalah 8.1 ke atas (CyberPanel, menu PHP Selector).
-6. Beri izin tulis pada folder `koding` agar `data.php` bisa dibuat otomatis oleh `api.php` (pemilik berkas sama dengan pengguna situs, izin folder 755, atau 775 bila perlu). `data.php` dibuat sendiri saat API pertama dipanggil.
-7. Uji di peramban: buka `https://save.ngiliyun.my.id/koding/deck.html`, masuk dengan kunci, dan pastikan slide pertama tampil.
+Server: VPS `raptor-vps`, nginx lewat aaPanel, PHP-FPM 8.3. Folder situs: `/www/wwwroot/save.ngiliyun.my.id/koding/`.
 
-## Keamanan berkas
-- `.htaccess` menolak akses ke `data.php`, `config.php`, dan berkas `.md`, serta mematikan daftar isi folder.
-- OpenLiteSpeed membaca `.htaccess` hanya bila fitur itu aktif untuk situs (CyberPanel biasanya aktif). Jika tidak yakin, uji sendiri: buka `.../koding/data.php`, `.../koding/config.php`, dan `.../koding/CLAUDE.md`. Ketiganya harus kosong atau ditolak. Bila isinya terbaca, aktifkan pembacaan `.htaccess` di pengaturan virtual host, atau tambahkan aturan Rewrite yang sama lewat WebAdmin OpenLiteSpeed.
-- `data.php` diawali `<?php exit; ?>` sehingga isinya tidak pernah ditampilkan bila dijalankan, dan `config.php` hanya berisi definisi tanpa keluaran.
+## Cara unggah (skrip)
+- `./deploy.sh` : membuat cadangan folder tujuan di `/root/koding-backups/`, lalu rsync. Tidak pernah menimpa `config.php`, `data.php`, dan `db.json.php`.
+- `./rollback.sh` : pulihkan dari cadangan terakhir. `./rollback.sh v1.1-good` : pulihkan dari tag git.
+- Berkas `.md`, `tools/`, `analysis/`, `test-screenshots/`, `laporan-visual/`, dan `misi-assets/bentuk/` (hanya `bentuk.zip` yang diunggah) tidak ikut terunggah.
+- `config.php` dibuat sekali di server dari `config.example.php` dengan kunci acak (`openssl rand -hex 6`). Jangan masukkan ke git.
 
-## Daftar periksa 10 menit sebelum acara
-1. Buka `deck.html` di laptop proyektor, tekan F untuk layar penuh, masuk dengan kunci.
-2. Buka `remote.html` di HP Kak Ilyun, isi kunci, pastikan lencana "Tersambung" hijau dan judul slide sama dengan layar.
-3. Putuskan Mode HP: Aktif bila siswa boleh memakai HP, Nonaktif bila hanya laptop kelompok.
-4. Tekan "Mulai sesi baru" di layar masuk deck atau di remote supaya data latihan terhapus.
-5. Di satu laptop dan satu HP, buka alamat peserta dan coba gabung. Pastikan namanya muncul di slide Gabung, lalu hapus dengan sesi baru.
-6. Uji satu kuis: jawab dari perangkat peserta, tekan Buka jawaban (tahan 0,6 detik) di remote, lihat skor naik.
-7. Cek suara laptop proyektor (bunyi pendek saat jawaban dibuka) dan kecerahan proyektor.
-8. Pastikan internet laptop kelompok bisa membuka `teachablemachine.withgoogle.com` dan `scratch.mit.edu`, dan webcam diizinkan.
-9. Siapkan tautan peserta untuk dikirim ke grup guru (tombol Salin tautan di remote).
-10. Mulai sesi baru sekali lagi tepat sebelum acara, lalu kembali ke slide pertama.
+## Keamanan berkas (penting di nginx)
+- nginx tidak membaca `.htaccess`. Berkas rahasia aman karena berupa PHP yang diawali `<?php exit; ?>` atau hanya definisi: `data.php`, `config.php`, dan arsip `db.json.php` tidak pernah menampilkan isinya lewat HTTP (hasilnya halaman kosong). Uji sendiri dengan membuka alamatnya.
+- Arsip data sesi memakai `db.json.php` (baris pertama penjaga `exit`). open_basedir situs ini membatasi PHP hanya di folder situs, jadi arsip tidak bisa diletakkan di luar folder web.
+- Bila memakai Apache atau OpenLiteSpeed, `.htaccess` menolak `data.php`, `config.php`, `db.json*`, dan `.md`.
+
+## Daftar periksa pukul 07.00
+1. Buka `deck.html` di laptop proyektor, masuk dengan kunci host, tekan F untuk layar penuh.
+2. Buka `remote.html` di HP, isi kunci, pastikan lencana Tersambung hijau dan judul slide sama dengan layar.
+3. Di tab Kontrol remote: pilih label sesi `acara`, putuskan Mode HP, tekan "Aktifkan suara" di deck (butuh satu klik) dan uji tombol Meriah.
+4. Tahan tombol "Tahan 2 detik: arsipkan lalu sesi baru" supaya data latihan diarsipkan dan peserta bersih. Label sesi baru mengikuti label yang dipilih.
+5. Di satu HP dan satu laptop, coba gabung, jawab satu kuis, lalu kembali ke slide pertama.
+6. Pastikan internet laptop kelompok bisa membuka `teachablemachine.withgoogle.com` dan `scratch.mit.edu`.
+7. Cetak Kartu Jawaban ABC sebagai cadangan (input manual jawaban di tab Peserta remote).
+
+## Data sesi
+- Tab Kontrol remote punya tombol Unduh data (JSON, jawaban.csv, umpan-balik.csv, kata.csv). Di deck ada tombol Unduh data di bilah bawah.
+- Analisis lokal: `python3 analysis/analyze.py db.json` menghasilkan `LAPORAN-SESI.md` dan CSV. Sesi berlabel `latihan` diabaikan.
+- Untuk konten LinkedIn gunakan angka agregat dan kutipan anonim. Jangan menampilkan nama atau wajah anak. Beri tahu pihak PKBM bahwa jawaban tanpa nama lengkap dicatat untuk evaluasi.
+- Arsip tidak menyimpan alamat IP, string user agent, nama lengkap, atau kontak.
 
 ## Bila ada masalah
-- "Kunci salah": periksa `config.php` di server, perhatikan huruf besar dan kecil.
-- Peserta tidak muncul: pastikan folder bisa ditulis dan `data.php` terbentuk.
-- Remote terputus: remote mencoba lagi sendiri. Perintah tidak dikirim ganda karena memakai id unik.
+- "Kunci salah": periksa `config.php` di server (huruf besar dan kecil).
+- Peserta tidak muncul: pastikan folder bisa ditulis oleh `www` dan `data.php` terbentuk.
+- Remote terputus: remote mencoba lagi sendiri. Perintah tidak dobel karena memakai id unik.
+- Deploy bermasalah: jalankan `./rollback.sh` lebih dulu, baru cari sebabnya.

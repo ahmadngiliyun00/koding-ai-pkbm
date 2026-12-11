@@ -1,6 +1,6 @@
 # Koding AI PKBM Wina
 
-Presentasi interaktif untuk pelatihan Koding dan Kecerdasan Artifisial, PKBM Wina Kota Cirebon, Sabtu 12 Desember 2026, 08.00-11.30. Peserta: 24 siswa SMP, 8 laptop (1 laptop untuk 3 siswa), proyektor dan internet tersedia. Pemateri: Ahmad Ngiliyun, M.Kom. (dipanggil Kak Ilyun), Informatika Universitas Insan Mahardika.
+Presentasi interaktif untuk pelatihan Koding dan Kecerdasan Artifisial, PKBM Wina Kota Cirebon, Sabtu 12 Desember 2026, 08.00-11.30. Peserta: 24 siswa SMP, 8 laptop (1 laptop untuk 3 siswa), proyektor dan internet tersedia. Pemateri: Ahmad Ngiliyun, M.Kom. (dipanggil Mas Ilyun), Informatika Universitas Insan Mahardika.
 
 Alamat produksi: `https://save.ngiliyun.my.id/koding/`. Semua tautan relatif supaya jalan di subfolder.
 

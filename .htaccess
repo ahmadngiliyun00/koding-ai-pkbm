@@ -3,7 +3,7 @@
 Options -Indexes
 
 <IfModule mod_authz_core.c>
-  <FilesMatch "^(data\.php|config\.php|config\.example\.php|\.htaccess|\.gitignore)$|\.(md|log)$">
+  <FilesMatch "^(data\.php|db\.json[^/]*|config\.php|config\.example\.php|\.htaccess|\.gitignore)$|\.(md|log)$">
     Require all denied
   </FilesMatch>
 </IfModule>
@@ -12,5 +12,6 @@ Options -Indexes
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteRule ^(data|config|config\.example)\.php$ - [F,L]
+  RewriteRule ^db\.json - [F,L]
   RewriteRule \.md$ - [F,L]
 </IfModule>

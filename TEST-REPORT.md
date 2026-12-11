@@ -13,7 +13,7 @@ Ringkasan: **28 lulus, 0 gagal** dari 28 skenario.
 | A4b | Kata: filter kata kasar menahan kata, XSS tampil sebagai teks | LULUS | kata tampil=23 (24 dikirim, 1 ditahan), kasar ditahan=true, disetujui lalu tampil=true, XSS jadi teks="img src=x onerror=alert", img=0, dialog=0 |
 | A4c | Kotak pertanyaan: pilih dari remote, tampil di deck, dukungan, selesai | LULUS | siswa lain melihat pertanyaan belum dipilih=0, overlay deck sebelum dipilih=0, teks tampil="Kapan kita istirahat? scriptalert(2)/script", dukungan setelah dua ketukan=1, selesai=1 |
 | A4d | Cek paham: dibuka kapan saja dari remote, tiga bar di deck | LULUS | hasil 8/8/8, ditutup=true |
-| A4e | Reaksi melayang di deck dan pesan dari Kak Ilyun sampai ke semua peserta | LULUS | banner tampil di 24 dari 24 HP, ikon reaksi=#i-flame |
+| A4e | Reaksi melayang di deck dan pesan dari Mas Ilyun sampai ke semua peserta | LULUS | banner tampil di 24 dari 24 HP, ikon reaksi=#i-flame |
 | A5 | Banner pesan hilang sendiri setelah 10 detik | LULUS | banner masih tampil=0 |
 | B5 | Saklar Mode HP dari remote tengah sesi: slide Gabung berubah, peserta tidak terlempar | LULUS | alamat besar=true, QR disembunyikan=true, kode=GA4U, peserta lama utuh=true |
 | B6 | 8 laptop 1366x768 masuk Kelompok 1 sampai 8; perangkat kedua ditolak; perangkat sama bisa masuk ulang | LULUS | pesan penolakan="Kelompok ini sudah dipakai, pilih yang lain", masuk ulang perangkat sama sebagai "Kelompok 3" |
@@ -66,7 +66,7 @@ Ringkasan: **28 lulus, 0 gagal** dari 28 skenario.
 - [A4d-deck-cek-paham.jpg](test-screenshots/A4d-deck-cek-paham.jpg)
 - [A4d-peserta-cek-paham.jpg](test-screenshots/A4d-peserta-cek-paham.jpg)
 
-**A4e** Reaksi melayang di deck dan pesan dari Kak Ilyun sampai ke semua peserta
+**A4e** Reaksi melayang di deck dan pesan dari Mas Ilyun sampai ke semua peserta
 - [A4e-peserta-pesan.jpg](test-screenshots/A4e-peserta-pesan.jpg)
 
 **B5** Saklar Mode HP dari remote tengah sesi: slide Gabung berubah, peserta tidak terlempar
