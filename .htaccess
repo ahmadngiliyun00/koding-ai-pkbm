@@ -1,0 +1,16 @@
+# Folder ini hanya berisi berkas statis dan satu api.php.
+# Berkas rahasia dan catatan tidak boleh dibaca lewat HTTP.
+Options -Indexes
+
+<IfModule mod_authz_core.c>
+  <FilesMatch "^(data\.php|config\.php|config\.example\.php|\.htaccess|\.gitignore)$|\.(md|log)$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+
+# Cadangan untuk OpenLiteSpeed (CyberPanel) dan Apache lama
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(data|config|config\.example)\.php$ - [F,L]
+  RewriteRule \.md$ - [F,L]
+</IfModule>
