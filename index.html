@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ikut Kuis - Kak Ilyun</title>
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--bg:#0A1633;--bg2:#060d1f;--surface:#0F1F45;--surface2:#16295a;--line:rgba(163,179,209,.2);--text:#EAF0FB;--dim:#A3B3D1;--green:#3FD35A;--blue:#6A94FF;--orange:#FF9F43;--ink:#08122a;--r:20px;--head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"Instrument Sans","Segoe UI",system-ui,sans-serif}
+.ic{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.125em}
+.bgfx{background-color:var(--bg);background-image:radial-gradient(620px 420px at 0% 0%,rgba(63,211,90,.17),transparent 70%),radial-gradient(720px 520px at 100% 100%,rgba(106,148,255,.2),transparent 70%),linear-gradient(rgba(163,179,209,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(163,179,209,.06) 1px,transparent 1px);background-size:auto,auto,48px 48px,48px 48px}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--green),var(--blue));color:var(--ink);font:800 20px/34px var(--head);text-align:center;flex:none}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(15,31,69,.7);color:var(--text);font-weight:600;white-space:nowrap}
+.badge .dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(63,211,90,.2);animation:pulse 1.8s ease-in-out infinite}
+.badge.o .dot{background:var(--orange);box-shadow:0 0 0 4px rgba(255,159,67,.2)}
+.badge.b .dot{background:var(--blue);box-shadow:0 0 0 4px rgba(106,148,255,.2)}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(63,211,90,0)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 1em var(--body);border:1px solid transparent;border-radius:999px;padding:.6em 1.4em;background:var(--green);color:var(--ink);cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:hover{box-shadow:0 0 0 5px rgba(63,211,90,.22)}
+.btn:active{transform:scale(.95)}
+.btn.alt{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.alt:hover{background:rgba(234,240,251,.07);box-shadow:none}
+.hl-g{color:var(--green)}.hl-b{color:var(--blue)}.hl-o{color:var(--orange)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{min-height:100%}
+body{min-height:100vh;min-height:100dvh;color:var(--text);font-family:var(--body);font-size:18px;display:flex;flex-direction:column;touch-action:manipulation;background-attachment:fixed}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:rgba(6,13,31,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .who{display:flex;align-items:center;gap:10px;font-weight:700;min-width:0}
+header .who span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#score{font:800 20px var(--head);color:var(--orange)}
+#score .ic{color:var(--orange)}
+main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:22px 16px 110px;display:flex;flex-direction:column;gap:16px;justify-content:center}
+h2{font:800 30px/1.12 var(--head);letter-spacing:-.02em;text-align:center}
+p{color:var(--dim);text-align:center;line-height:1.45}
+input{font:600 22px var(--body);padding:15px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(15,31,69,.8);color:var(--text);text-align:center;width:100%;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(63,211,90,.18)}
+.btn{font-size:20px;padding:16px 24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid .btn{font-size:18px;padding:14px 10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:88px;text-align:left;font:600 20px/1.25 var(--body);color:var(--text);background:var(--surface);border:2px solid var(--line);border-radius:var(--r);padding:14px 16px;cursor:pointer;transition:opacity .3s,transform .15s,box-shadow .3s,border-color .3s}
+.opt:active{transform:scale(.97)}
+.opt b{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font:800 28px var(--head);color:var(--ink);flex:none}
+.opt.a b{background:var(--green)}.opt.b b{background:var(--orange)}.opt.c b{background:var(--blue)}
+.opt .t{flex:1;min-width:0}
+.opt .ck{display:none;width:36px;height:36px;padding:6px;border-radius:50%;background:#fff;color:var(--ink);stroke-width:3}
+.pick{border-color:var(--text);box-shadow:0 0 0 4px rgba(234,240,251,.25)}
+.dim{opacity:.28}
+.win{border-color:#fff;box-shadow:0 0 0 4px rgba(234,240,251,.85),0 0 40px rgba(63,211,90,.35)}
+.win .ck{display:block}
+.note{display:flex;align-items:center;justify-content:center;gap:10px;font:700 22px var(--head);min-height:44px;text-align:center}
+.note.ok{color:var(--green)}
+.note .ic{font-size:28px}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px}
+.qcard h2{font-size:26px}
+#react{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(6,13,31,.82);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+#react button{width:58px;height:58px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:28px;display:grid;place-items:center;cursor:pointer;transition:transform .15s,background .2s,color .2s}
+#react button:active{transform:scale(.85);background:var(--green);color:var(--ink)}
+#react[hidden]{display:none}
+.err{color:var(--orange);min-height:24px;font-weight:600}
+.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+.waiting{display:flex;flex-direction:column;align-items:center;gap:14px}
+.waiting .big{width:96px;height:96px;border-radius:28px;display:grid;place-items:center;font-size:52px;background:rgba(63,211,90,.13);color:var(--green);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+</style>
+</head>
+<body class="bgfx">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></symbol>
+<symbol id="i-hand-metal" viewBox="0 0 24 24"><path d="M18 12.5V10a2 2 0 0 0-2-2 2 2 0 0 0-2 2v1.4" /> <path d="M14 11V9a2 2 0 1 0-4 0v2" /> <path d="M10 10.5V5a2 2 0 1 0-4 0v9" /> <path d="m7 15-1.76-1.76a2 2 0 0 0-2.83 2.82l3.6 3.6C7.5 21.14 9.2 22 12 22h2a8 8 0 0 0 8-8V7a2 2 0 1 0-4 0v5" /></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /></symbol>
+<symbol id="i-smile" viewBox="0 0 24 24"><path d="M15 10V9" /> <path d="M16.472 15a6 6 0 0 1-8.943 0" /> <path d="M9 10V9" /> <circle cx="12" cy="12" r="10" /></symbol>
+</svg>
+
+<header><div class="who"><span class="logo">N</span><span id="who">Kak Ilyun | Informatika UIM</span></div><span id="score"></span></header>
+<main id="app"></main>
+<div id="react" hidden></div>
+
+<script>
+
+const app = document.getElementById("app"), react = document.getElementById("react");
+const IC = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store = {
+  get(){ try{ return JSON.parse(localStorage.getItem("peserta")) || {}; }catch(e){ return {}; } },
+  set(v){ try{ localStorage.setItem("peserta", JSON.stringify(v)); }catch(e){} }
+};
+let me = store.get(), drawn = "";
+
+async function api(body){
+  const r = await fetch("api.php", {method:"POST", body:JSON.stringify(body)});
+  const data = await r.json();
+  if(!r.ok) throw new Error(data.error);
+  return data;
+}
+function el(tag, text, cls){
+  const e = document.createElement(tag);
+  if(text) e.textContent = text;
+  if(cls) e.className = cls;
+  return e;
+}
+function withIcon(tag, name, text, cls){
+  const e = el(tag, "", cls);
+  e.insertAdjacentHTML("afterbegin", IC(name));
+  e.append(document.createTextNode(text));
+  return e;
+}
+function countTo(node, to){
+  const from = Number(node.dataset.v || 0);
+  node.dataset.v = to;
+  if(calm || from===to){ node.textContent = to; return; }
+  const t0 = performance.now();
+  (function step(t){
+    const k = Math.min(1, (t-t0)/800), e = 1 - Math.pow(1-k, 3);
+    node.textContent = Math.round(from + (to-from)*e);
+    if(k<1) requestAnimationFrame(step);
+  })(t0);
+}
+function joinScreen(){
+  if(drawn==="join") return;
+  drawn = "join"; react.hidden = true;
+  document.getElementById("score").replaceChildren();
+  const input = el("input"); input.maxLength = 20; input.placeholder = "Nama panggilan";
+  const error = el("p", "", "err");
+  const join = async name=>{
+    try{ me = await api({action:"join", name}); store.set(me); drawn = ""; poll(); }
+    catch(e){ error.textContent = e.message; }
+  };
+  const go = withIcon("button", "send", " Gabung", "btn"); go.onclick = ()=>join(input.value);
+  const grid = el("div", "", "grid");
+  for(let i=1;i<=8;i++){ const b = el("button", "Kelompok " + i, "btn alt"); b.onclick = ()=>join(b.textContent); grid.append(b); }
+  const head = el("span", "", "badge"); head.innerHTML = '<i class="dot"></i>Ikut kuis bersama Kak Ilyun';
+  head.style.alignSelf = "center";
+  app.replaceChildren(head, el("h2", "Kamu kelompok berapa?"), grid, el("p", "atau pakai nama panggilan (jangan nama lengkap)"), input, go, error);
+}
+function render(s){
+  document.getElementById("who").textContent = me.name;
+  const sc = document.getElementById("score");
+  if(!sc.firstChild){ sc.innerHTML = IC("star") + '<span id="sv"></span>'; }
+  countTo(document.getElementById("sv"), s.score);
+  react.hidden = false;
+  const sl = s.slide;
+  const sig = [sl.type, sl.qid, sl.prompt, s.revealed, s.choice].join("|");
+  if(sig===drawn) return;
+  drawn = sig;
+  if(sl.type==="quiz"){
+    const nodes = [];
+    const q = el("div", "", "qcard"); q.append(el("h2", sl.q)); nodes.push(q);
+    sl.options.forEach((text,i)=>{
+      const b = el("button", "", "opt " + "abc"[i]);
+      b.append(el("b", "ABC"[i]), el("span", text, "t"));
+      b.insertAdjacentHTML("beforeend", IC("check").replace('class="ic"', 'class="ic ck"'));
+      if(s.choice===i) b.classList.add("pick");
+      const off = s.revealed ? sl.answer!==i : (s.choice===null ? false : s.choice!==i);
+      if(off) b.classList.add("dim");
+      if(s.revealed ? sl.answer===i : false) b.classList.add("win");
+      b.onclick = async ()=>{ if(s.choice===null){ if(!s.revealed){ await api({action:"answer", pid:me.pid, qid:sl.qid, choice:i}); poll(true); } } };
+      nodes.push(b);
+    });
+    let note = el("div", "Pilih satu jawaban", "note");
+    if(s.choice!==null) note = withIcon("div", "check", "Jawaban terkirim. Lihat layar!", "note ok pop");
+    if(s.revealed){
+      note = s.choice===sl.answer ? withIcon("div", "sparkles", "Benar! Masya Allah", "note ok pop") : withIcon("div", "heart", "Belum tepat, semangat!", "note pop");
+    }
+    nodes.push(note);
+    app.replaceChildren(...nodes);
+  }else if(sl.type==="word"){
+    const input = el("input"); input.maxLength = 24; input.placeholder = "Ketik satu atau dua kata";
+    const note = el("p", "Maksimal 3 kiriman");
+    const send = withIcon("button", "send", " Kirim", "btn");
+    send.onclick = async ()=>{
+      if(!input.value.trim()) return;
+      await api({action:"word", pid:me.pid, text:input.value});
+      input.value = ""; note.textContent = "Terkirim, lihat layar!";
+    };
+    app.replaceChildren(el("h2", sl.prompt), input, send, note);
+  }else{
+    const box = el("div", "", "waiting");
+    const big = el("div", "", "big"); big.innerHTML = IC("eye");
+    box.append(big, el("h2", "Siap!"), el("p", "Perhatikan layar depan. Pertanyaan akan muncul di sini."));
+    app.replaceChildren(box);
+  }
+}
+let timer;
+async function poll(now){
+  clearTimeout(timer);
+  try{
+    if(!me.pid) joinScreen();
+    else{
+      const s = await api({action:"state", pid:me.pid});
+      if(s.joined) render(s);
+      else { me = {}; store.set(me); joinScreen(); }
+    }
+  }catch(e){}
+  timer = setTimeout(poll, 1500);
+}
+// Kontrak api.php memakai emoji untuk reaksi. Di tampilan diganti ikon.
+const REACT = [
+  ["\u{1F44F}", "hand-metal", "Tepuk tangan"],
+  ["\u{1F525}", "flame", "Semangat"],
+  ["\u{1F602}", "smile", "Senang"],
+  ["\u2764\uFE0F", "heart", "Suka"],
+  ["\u{1F92F}", "sparkles", "Kagum"]
+];
+let lastReact = 0;
+REACT.forEach(([emoji, icon, label])=>{
+  const b = el("button");
+  b.innerHTML = IC(icon); b.setAttribute("aria-label", label);
+  b.onclick = ()=>{
+    if(Date.now()-lastReact < 1500) return;
+    lastReact = Date.now();
+    api({action:"react", pid:me.pid, emoji}).catch(()=>{});
+  };
+  react.append(b);
+});
+poll();
+
+</script>
+</body>
+</html>
