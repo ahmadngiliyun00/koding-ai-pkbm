@@ -1,5 +1,9 @@
+.DS_Store
+KEPUTUSAN.local
 config.php
 data.php
-.DS_Store
+db.json*
+laporan-visual/
 node_modules/
 test-output/
+test-screenshots/
