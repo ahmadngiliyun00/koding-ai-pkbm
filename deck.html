@@ -201,6 +201,12 @@ p b,.card b{color:var(--text);font-weight:700}
 #loginmsg{color:var(--orange-t);font-size:24px;min-height:30px;font-weight:600}
 
 /* v1.2 */
+.t-winner{gap:8px}
+.t-winner h2{font-size:44px}
+.t-winner .titlerow .illu{width:84px;height:90px}
+.t-winner .brow{min-height:46px;font-size:26px;padding-top:2px;padding-bottom:2px}
+.t-winner .board{gap:6px}
+.t-winner .brow .rk{width:34px;height:34px;font-size:20px}
 .t-split .pt{padding:8px 18px;font-size:28px}
 .t-split .pts{gap:10px}
 .t-quiz .opt,.t-poll .opt{font-size:32px;min-height:68px;padding:6px 16px 6px 10px}
@@ -299,7 +305,7 @@ p b,.card b{color:var(--text);font-weight:700}
 .ed,.pv{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
 .ed .pre{gap:8px;flex-wrap:wrap;justify-content:flex-start}
 .ed .pre .btn{font-size:20px;min-height:48px;padding:.2em 1em}
-#codein{flex:1;font:600 28px/1.35 ui-monospace,Menlo,Consolas,monospace;padding:12px 16px;border-radius:16px;border:3px solid var(--navy);background:#fff;color:var(--text);resize:none;outline:none;tab-size:2;white-space:pre}
+#codein{flex:1;font:600 28px/1.35 ui-monospace,Menlo,Consolas,monospace;padding:12px 16px;border-radius:16px;border:3px solid var(--navy);background:#fff;color:var(--text);resize:none;outline:none;tab-size:2;white-space:pre-wrap;overflow-wrap:anywhere}
 .pv{border:3px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
 .pvh{font:700 20px var(--body);padding:6px 14px;background:var(--tint-b);color:var(--text);display:flex;gap:8px;align-items:center}
 #codeout{flex:1;border:0;width:100%;background:#fff}
@@ -2842,7 +2848,7 @@ const MISSIONS = {
       {name: "Tahap 0: Kenali layar", dur: 180, steps: [
         "Kiri: <b>palet blok</b> (kategori berwarna)", "Tengah: <b>area skrip</b>, tempat menyusun blok",
         "Kanan atas: <b>panggung</b>, ada bendera hijau dan tombol stop merah", "Kanan bawah: <b>daftar tokoh</b> dan pilihan latar",
-        "Bahasa bisa diganti lewat ikon bola dunia di pojok kiri atas"]},
+        "Bahasa bisa diganti lewat menu <b>Settings</b>, lalu <b>Language</b> (pojok kiri atas)"]},
       {name: "Tahap 1: Gerak", dur: 480, steps: [
         `Klik kategori <b>kuning (Events)</b>, seret ${blk("e","when green flag clicked")} ke area skrip`,
         `Klik kategori <b>biru (Motion)</b>, seret ${blk("m","move 10 steps")} dan tempelkan di bawahnya`,
@@ -2944,7 +2950,7 @@ const SLIDES = [
     presets:[
       ["Halo dunia", "<h1>Halo, dunia!</h1>\n<p>Ini halaman pertamaku.</p>"],
       ["Ganti warna", "<h1 style=\"color:green\">Halo, Cirebon!</h1>\n<p style=\"color:blue\">Ganti kata green atau blue dengan red, orange, atau purple.</p>"],
-      ["Tombol ajaib", "<button id=\"b\" style=\"font-size:28px;padding:12px 24px\">Tekan aku</button>\n<h2 id=\"t\">...</h2>\n<script>\nvar n = 0;\ndocument.getElementById('b').onclick = function(){\n  n = n + 1;\n  document.getElementById('t').textContent = 'Kamu menekan ' + n + ' kali';\n};\n<\/script>"]],
+      ["Tombol ajaib", "<button id=\"b\">Tekan aku</button>\n<h2 id=\"t\">...</h2>\n<script>\nvar n = 0;\nb.onclick = function(){\n  n = n + 1;\n  t.textContent = 'Ditekan ' + n + ' kali';\n};\n<\/script>"]],
     notes:"Ini demo langsung. Ketik di kiri, hasil tampil di kanan. Mulai dari Halo dunia: ganti tulisan. Lalu Ganti warna: ubah nama warna. Terakhir Tombol ajaib: tunjukkan bahwa kode bisa bereaksi saat tombol ditekan. Ajak siswa menebak sebelum mengubah. Tidak perlu menjelaskan semua barisnya."},
   {type:"quiz", id:"kt3", dur:2, title:"Kuis percabangan", icon:"git-branch", label:"Kuis koding (4/4)", q:"\"JIKA hujan MAKA bawa payung\" termasuk...", options:["Percabangan","Pengulangan","Gambar"], answer:0, why:"Jawabannya A!", seconds:20, teaches:["c5","c5b"], notes:"Ada syarat jika dan akibat maka. Itu ciri percabangan."},
   {type:"poll", id:"po2", dur:2, title:"Tebak robot", icon:"bot", q:"Robot menjalankan: kanan, kanan, kanan. Akan sampai ke buku?", options:["Ya","Tidak","Tabrakan"], preview:{level:1, program:"RRR"},
@@ -2963,7 +2969,7 @@ const SLIDES = [
   {type:"poll", id:"po3", dur:2, title:"Refleksi", icon:"message-square", q:"AI kelompokmu paling sering salah karena...", options:["Contoh kurang banyak","Cahaya atau latar berbeda","Posisi atau ukuran berbeda"], notes:"Lihat penyebab yang paling banyak dipilih dan kaitkan dengan materi Data adalah bahan belajar."},
   // F. Misi 2
   {type:"mission", id:"f0", dur:4, title:"Misi 2, tahap 0: Kenali layar", head:"Misi 2: Kenali <span class=\"hl-g\">layar Scratch</span>", mid:"sc", stage:0, tid:"m-sc0", seconds:180, diagram:true,
-    notes:"Buka Scratch bersama. Tunjukkan lima bagian layar: palet blok, area skrip, panggung, daftar tokoh, dan bendera hijau serta tombol stop. Bahasa bisa diganti lewat ikon bola dunia. Tidak perlu akun. Beri waktu tiga menit."},
+    notes:"Buka Scratch bersama. Tunjukkan lima bagian layar: palet blok, area skrip, panggung, daftar tokoh, dan bendera hijau serta tombol stop. Bahasa bisa diganti lewat menu Settings, lalu Language. Tidak perlu akun. Beri waktu tiga menit."},
   {type:"mission", id:"f1", dur:8, title:"Misi 2, tahap 1: Gerak", head:"Tahap 1: Buat tokoh <span class=\"hl-b\">bergerak</span>", mid:"sc", stage:1, tid:"m-sc1", seconds:480,
     notes:"Tunjukkan di layar cara menyeret blok kuning lalu biru. Keliling dan bantu kelompok yang bingung kategori warna. Kalau tokoh tidak bergerak, periksa apakah blok sudah menempel dan bendera hijau diklik."},
   {type:"mission", id:"f2", dur:9, title:"Misi 2, tahap 2: Ulang dan pantul", head:"Tahap 2: <span class=\"hl-g\">Ulang</span> dan pantul", mid:"sc", stage:2, tid:"m-sc2", seconds:600,
@@ -3312,8 +3318,13 @@ const REACT = {
   "❤️": ["heart", "#C2570C"],
   "\u{1F92F}": ["sparkles", "#15803D"]
 };
-let floating = 0, overflowN = 0;
+let floating = 0, overflowN = 0, claps = [], lastClap = 0;
 function floatReact(e){
+  if(e==="\u{1F44F}"){
+    const now = Date.now();
+    claps = claps.filter(t=>now-t<5000); claps.push(now);
+    if(claps.length>=5 && now-lastClap>20000){ lastClap = now; claps = []; burst(false); applause(5); }
+  }
   if(floating>=12){ overflowN++; return; }
   const m = REACT[e] || ["sparkles","#15803D"];
   const b = document.createElement("div");
@@ -3328,7 +3339,7 @@ const WCOL = ["#15803D","#1D4ED8","#C2570C"];
 function drawCloud(s, words){
   const box = s.querySelector(".wc"), top = s.querySelector(".wtop");
   const max = Math.max(1, ...words.map(w=>w.n));
-  const cap = words.length > 24 ? 84 : 120;
+  const cap = words.length > 12 ? 70 : (words.length > 6 ? 96 : 120);
   const sig = JSON.stringify(words.map(w=>[w.key,w.n]));
   box.classList.toggle("empty", !words.length);
   if(box.dataset.sig===sig) return;
@@ -3501,7 +3512,7 @@ let codeReady = false, codeTimer = null, codePre = 0;
 const CSP = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; img-src data:">';
 function runCode(){
   const html = $("#codein").value;
-  $("#codeout").srcdoc = '<!doctype html><html><head><meta charset="utf-8">' + CSP + '<style>body{font:28px system-ui,sans-serif;margin:18px;color:#0B1B3A}</style></head><body>' + html + '</body></html>';
+  $("#codeout").srcdoc = '<!doctype html><html><head><meta charset="utf-8">' + CSP + '<style>body{font:28px system-ui,sans-serif;margin:18px;color:#0B1B3A}button{font-size:28px;padding:8px 22px}</style></head><body>' + html + '</body></html>';
 }
 function initCode(){
   const d = SLIDES[current];

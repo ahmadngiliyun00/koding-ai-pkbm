@@ -565,6 +565,10 @@ switch ($action) {
     case 'back':
         if ($player !== null && !isset($db['back'][$pid])) {
             $db['back'][$pid] = time();
+            $tv = isset($slide['tid']) ? timerView($db, $slide['tid']) : null;
+            if ($tv !== null && $tv['run'] && $tv['left'] > 0) {
+                $db['players'][$pid]['score'] += 10;
+            }
             ev($db, 'back', ['pid' => $pid]);
         }
         break;
