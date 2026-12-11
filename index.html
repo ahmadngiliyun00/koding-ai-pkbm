@@ -589,6 +589,9 @@ function missionScreen(s){
     if(isTM && store.get("cam")==="tidak" && (store.get("alt") || "upload")==="upload"){
       const dl = withIcon("a", "download", "Unduh foto latihan", "btn alt"); dl.href = "misi-assets/bentuk.zip"; dl.download = "bentuk.zip"; nodes.push(dl);
     }
+    if(isTM && store.get("cam")==="tidak" && store.get("alt")==="card"){
+      const pdf = withIcon("a", "download", "Unduh kartu cetak (PDF)", "btn alt"); pdf.href = "misi-assets/Kartu%20Misi%20Tanpa%20Kamera.pdf"; pdf.target = "_blank"; pdf.rel = "noopener"; nodes.push(pdf);
+    }
     const done = el("button", "", "btn alt"); done.id = "mdone"; done.append(document.createTextNode("Kelompokku sudah selesai tahap ini"));
     done.onclick = async ()=>{ buzz(); try{ await api({action:"mprog", pid:me.pid, stage}); burst(false); ting([784,988,1175]); poll(true); }catch(e){} };
     nodes.push(done, el("p", M.note));
