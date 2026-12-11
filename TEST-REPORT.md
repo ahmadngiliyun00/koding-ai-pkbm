@@ -1,0 +1,146 @@
+# Laporan uji (Playwright)
+
+Diuji: 2026-12-12, server PHP lokal dengan 8 worker, Chromium headless. Berkas uji: rangkaian skenario A sampai E dari PROMPT-v1.1.
+
+Ringkasan: **28 lulus, 0 gagal** dari 28 skenario.
+
+| No | Skenario | Status | Keterangan |
+|---|---|---|---|
+| A1 | 24 peserta (3 per kelompok) bergabung lewat HP 390x844 dan 360x640 | LULUS | chip nama di deck: 24 |
+| A2 | Kuis: hitungan n dari 24 benar, jawaban terkunci, tidak bisa ganti | LULUS | "24 dari 24 sudah menjawab", tombol terkunci=true, pilihan tetap=1 |
+| A3 | Buka jawaban (tahan): skor, benar dan salah, 'Pilihanmu' tetap terlihat, peringkat kelompok | LULUS | benar="Benar! Masya Allah", salah="Belum tepat, semangat! Jawaban benar: B", label Pilihanmu terlihat=true, total kelompok cocok=true |
+| A4a | Polling tanpa jawaban benar: hasil tampil sebagai bar di deck | LULUS | lebar bar 33/33/33%, jumlah 8/8/8 |
+| A4b | Kata: filter kata kasar menahan kata, XSS tampil sebagai teks | LULUS | kata tampil=23 (24 dikirim, 1 ditahan), kasar ditahan=true, disetujui lalu tampil=true, XSS jadi teks="img src=x onerror=alert", img=0, dialog=0 |
+| A4c | Kotak pertanyaan: pilih dari remote, tampil di deck, dukungan, selesai | LULUS | siswa lain melihat pertanyaan belum dipilih=0, overlay deck sebelum dipilih=0, teks tampil="Kapan kita istirahat? scriptalert(2)/script", dukungan setelah dua ketukan=1, selesai=1 |
+| A4d | Cek paham: dibuka kapan saja dari remote, tiga bar di deck | LULUS | hasil 8/8/8, ditutup=true |
+| A4e | Reaksi melayang di deck dan pesan dari Kak Ilyun sampai ke semua peserta | LULUS | banner tampil di 24 dari 24 HP, ikon reaksi=#i-flame |
+| A5 | Banner pesan hilang sendiri setelah 10 detik | LULUS | banner masih tampil=0 |
+| B5 | Saklar Mode HP dari remote tengah sesi: slide Gabung berubah, peserta tidak terlempar | LULUS | alamat besar=true, QR disembunyikan=true, kode=GA4U, peserta lama utuh=true |
+| B6 | 8 laptop 1366x768 masuk Kelompok 1 sampai 8; perangkat kedua ditolak; perangkat sama bisa masuk ulang | LULUS | pesan penolakan="Kelompok ini sudah dipakai, pilih yang lain", masuk ulang perangkat sama sebagai "Kelompok 3" |
+| B7 | Kuis dan papan juara hanya dengan identitas kelompok | LULUS | kolom papan=1, baris=Kelompok 1, Kelompok 3, Kelompok 5, Kelompok 7, Kelompok 2 |
+| B8 | Papan juara mode HP: dua daftar (lima siswa, peringkat kelompok) | LULUS | kolom=2, siswa teratas=5 |
+| C8 | Lanjut dan Mundur menggerakkan deck; mundur ke kuis yang sudah dibuka tetap konsisten tanpa skor ganda | LULUS | kelas shown=1, jawaban benar ditandai=1, skor sebelum dan sesudah sama=true |
+| C9 | Geser slide lewat keyboard: judul dan catatan di remote ikut berubah dalam 2 detik | LULUS | judul "Gabung" muncul di remote dalam 609 ms, catatan 255 huruf |
+| C10 | Ketukan ganda Lanjut hanya memajukan satu slide; Buka jawaban hanya bekerja bila ditahan | LULUS | setelah ketuk ganda slide ke-2, ketukan singkat membuka jawaban=0, tahan 0,6 detik membuka=ya |
+| C11 | Kunci host salah ditolak, tidak ada perubahan, pesan jelas | LULUS | API menjawab error "key", perintah tidak masuk=true, tampilan tetap terbuka=true |
+| C12 | Jaringan remote putus lalu tersambung: status berubah, tidak ada perintah ganda | LULUS | saat terputus slide 1, setelah tersambung slide 2 (satu kali) |
+| D15 | Muat ulang HP di tengah kuis: identitas dan jawaban tetap, tidak bisa menjawab dua kali | LULUS | nama=Siswa 11, pilihan setelah muat ulang=C, jawaban kedua ditolak (tetap C) |
+| D16 | Muat ulang deck di tengah sesi: login ulang, peserta, skor, dan slide tetap | LULUS | slide 9 lalu 9, skor sama=true, jawaban yang sudah dibuka tetap terbuka=true, "32 peserta bergabung" |
+| D18 | Kebocoran: state sebelum jawaban dibuka tanpa kunci answer; data.php, config.php, PROMPT dan CLAUDE tidak terbaca | LULUS | state tanpa answer=true; data.php:403/0B config.php:403/0B PROMPT-v1.1.md:403/0B CLAUDE.md:403/0B |
+| E19 | Semua slide deck di 1280x720 dan 1920x1080: tanpa teks terpotong, ukuran huruf, buram 1 px dan kecil 30 persen | LULUS | 36 slide x 2 ukuran bersih. Setelah diperkecil 30 persen: judul efektif 39 px, isi 21 px, pilihan 25 px, diuji dengan blur 1 px. |
+| E20 | Halaman peserta di 360x640, 390x844, 412x915, 768x1024, 1366x768: tanpa scroll horizontal, sasaran sentuh minimal 48 px | LULUS | 5 ukuran layar bersih: tidak ada scroll horizontal, semua tombol dan kolom minimal 48 px, tombol jawaban minimal 64 px, input minimal 16 px |
+| E20b | Remote di 360x640, 390x844 dan 412x915: tanpa scroll horizontal, tombol minimal 48 px | LULUS | bersih |
+| E21 | Rasio kontras pasangan warna teks dan latar | LULUS | 20 pasangan memenuhi batas (terendah 4.27:1) |
+| E22 | prefers-reduced-motion mematikan animasi | LULUS | animasi: none/0s, none/0s, none/0s, none/0s; transisi tombol HP 0s |
+| D17 | Beban: 60 peserta polling bersamaan 60 detik, tanpa error, rata-rata di bawah 200 ms | LULUS | 2304 permintaan, error=0, rata-rata 5.1 ms, p95 8.9 ms, maksimum 285 ms |
+| E22b | Nol emoji, nol em dash, nol tanda & di teks tampilan (grep), nol error konsol | LULUS | berkas bersih; error konsol (di luar putus jaringan sengaja)=0; total pesan konsol dicatat=7 |
+
+## Tangkapan layar per skenario
+
+**A1** 24 peserta (3 per kelompok) bergabung lewat HP 390x844 dan 360x640
+- [A1-deck-gabung-hp.jpg](test-screenshots/A1-deck-gabung-hp.jpg)
+- [A1-peserta-gabung-390.jpg](test-screenshots/A1-peserta-gabung-390.jpg)
+- [A1-peserta-gabung-360.jpg](test-screenshots/A1-peserta-gabung-360.jpg)
+
+**A2** Kuis: hitungan n dari 24 benar, jawaban terkunci, tidak bisa ganti
+- [A2-peserta-terkirim.jpg](test-screenshots/A2-peserta-terkirim.jpg)
+- [A2-deck-kuis-menjawab.jpg](test-screenshots/A2-deck-kuis-menjawab.jpg)
+
+**A3** Buka jawaban (tahan): skor, benar dan salah, 'Pilihanmu' tetap terlihat, peringkat kelompok
+- [A3-peserta-benar.jpg](test-screenshots/A3-peserta-benar.jpg)
+- [A3-peserta-salah.jpg](test-screenshots/A3-peserta-salah.jpg)
+- [A3-deck-jawaban-dibuka.jpg](test-screenshots/A3-deck-jawaban-dibuka.jpg)
+
+**A4a** Polling tanpa jawaban benar: hasil tampil sebagai bar di deck
+- [A4a-deck-polling.jpg](test-screenshots/A4a-deck-polling.jpg)
+
+**A4b** Kata: filter kata kasar menahan kata, XSS tampil sebagai teks
+- [A4b-deck-kata-sebelum.jpg](test-screenshots/A4b-deck-kata-sebelum.jpg)
+- [A4b-remote-kata-tertahan.jpg](test-screenshots/A4b-remote-kata-tertahan.jpg)
+
+**A4c** Kotak pertanyaan: pilih dari remote, tampil di deck, dukungan, selesai
+- [A4c-remote-pertanyaan.jpg](test-screenshots/A4c-remote-pertanyaan.jpg)
+- [A4c-deck-pertanyaan.jpg](test-screenshots/A4c-deck-pertanyaan.jpg)
+
+**A4d** Cek paham: dibuka kapan saja dari remote, tiga bar di deck
+- [A4d-deck-cek-paham.jpg](test-screenshots/A4d-deck-cek-paham.jpg)
+- [A4d-peserta-cek-paham.jpg](test-screenshots/A4d-peserta-cek-paham.jpg)
+
+**A4e** Reaksi melayang di deck dan pesan dari Kak Ilyun sampai ke semua peserta
+- [A4e-peserta-pesan.jpg](test-screenshots/A4e-peserta-pesan.jpg)
+
+**B5** Saklar Mode HP dari remote tengah sesi: slide Gabung berubah, peserta tidak terlempar
+- [B5-deck-gabung-laptop.jpg](test-screenshots/B5-deck-gabung-laptop.jpg)
+- [B5-peserta-tetap-masuk.jpg](test-screenshots/B5-peserta-tetap-masuk.jpg)
+
+**B6** 8 laptop 1366x768 masuk Kelompok 1 sampai 8; perangkat kedua ditolak; perangkat sama bisa masuk ulang
+- [B6-laptop-ditolak.jpg](test-screenshots/B6-laptop-ditolak.jpg)
+- [B6-laptop-pilih-kelompok.jpg](test-screenshots/B6-laptop-pilih-kelompok.jpg)
+
+**B7** Kuis dan papan juara hanya dengan identitas kelompok
+- [B7-laptop-hasil.jpg](test-screenshots/B7-laptop-hasil.jpg)
+- [B7-deck-juara-laptop.jpg](test-screenshots/B7-deck-juara-laptop.jpg)
+
+**B8** Papan juara mode HP: dua daftar (lima siswa, peringkat kelompok)
+- [B8-deck-juara-hp.jpg](test-screenshots/B8-deck-juara-hp.jpg)
+
+**C8** Lanjut dan Mundur menggerakkan deck; mundur ke kuis yang sudah dibuka tetap konsisten tanpa skor ganda
+- [C8-deck-mundur-kuis-terbuka.jpg](test-screenshots/C8-deck-mundur-kuis-terbuka.jpg)
+
+**C9** Geser slide lewat keyboard: judul dan catatan di remote ikut berubah dalam 2 detik
+- [C9-remote-judul-catatan.jpg](test-screenshots/C9-remote-judul-catatan.jpg)
+
+**C11** Kunci host salah ditolak, tidak ada perubahan, pesan jelas
+- [C11-remote-kunci-salah.jpg](test-screenshots/C11-remote-kunci-salah.jpg)
+
+**C12** Jaringan remote putus lalu tersambung: status berubah, tidak ada perintah ganda
+- [C12-remote-terputus.jpg](test-screenshots/C12-remote-terputus.jpg)
+
+**E19** Semua slide deck di 1280x720 dan 1920x1080: tanpa teks terpotong, ukuran huruf, buram 1 px dan kecil 30 persen
+- [E19-buram-kuis.jpg](test-screenshots/E19-buram-kuis.jpg)
+- [E19-buram-materi.jpg](test-screenshots/E19-buram-materi.jpg)
+
+**E20** Halaman peserta di 360x640, 390x844, 412x915, 768x1024, 1366x768: tanpa scroll horizontal, sasaran sentuh minimal 48 px
+- [E20-gabung-360.jpg](test-screenshots/E20-gabung-360.jpg)
+- [E20-kuis-360.jpg](test-screenshots/E20-kuis-360.jpg)
+- [E20-kuis-390.jpg](test-screenshots/E20-kuis-390.jpg)
+- [E20-gabung-412.jpg](test-screenshots/E20-gabung-412.jpg)
+- [E20-kuis-412.jpg](test-screenshots/E20-kuis-412.jpg)
+- [E20-gabung-768.jpg](test-screenshots/E20-gabung-768.jpg)
+- [E20-kuis-768.jpg](test-screenshots/E20-kuis-768.jpg)
+- [E20-gabung-1366.jpg](test-screenshots/E20-gabung-1366.jpg)
+- [E20-kuis-1366.jpg](test-screenshots/E20-kuis-1366.jpg)
+
+**E20b** Remote di 360x640, 390x844 dan 412x915: tanpa scroll horizontal, tombol minimal 48 px
+- [E20b-remote-360.jpg](test-screenshots/E20b-remote-360.jpg)
+- [E20b-remote-390.jpg](test-screenshots/E20b-remote-390.jpg)
+- [E20b-remote-412.jpg](test-screenshots/E20b-remote-412.jpg)
+
+## Tangkapan layar semua slide deck
+
+Ukuran 1280x720: `test-screenshots/slide-1280-01.jpg` sampai `slide-1280-36.jpg`. Ukuran 1920x1080: `test-screenshots/slide-1920-01.jpg` sampai `slide-1920-36.jpg`.
+
+## Rasio kontras (E21)
+
+| Pasangan | Teks | Latar | Rasio | Batas |
+|---|---|---|---|---|
+| Deck: teks utama navy di latar | #0B1B3A | #F6F9FF | 16.16:1 | 7:1 |
+| Deck: teks utama di kartu | #0B1B3A | #FFFFFF | 17.04:1 | 7:1 |
+| Deck: teks redup (#404D6D) di latar | #404D6D | #F6F9FF | 7.96:1 | 7:1 |
+| Deck: teks redup di kartu | #404D6D | #FFFFFF | 8.40:1 | 7:1 |
+| Deck: navy di penanda hijau (sorot) | #0B1B3A | #B2D5C5 | 10.73:1 | 7:1 |
+| Deck: navy di penanda biru | #0B1B3A | #B5C6F3 | 10.01:1 | 7:1 |
+| Deck: navy di penanda oranye | #0B1B3A | #F7D1B9 | 11.99:1 | 7:1 |
+| Deck: navy di lencana tint oranye (urutan) | #0B1B3A | #FFE6D0 | 14.19:1 | 7:1 |
+| Deck: navy di tint hijau | #0B1B3A | #D6F0DF | 14.11:1 | 7:1 |
+| Deck: navy di tint biru | #0B1B3A | #DCE8FF | 13.82:1 | 7:1 |
+| HP: teks utama di latar | #0B1B3A | #F6F9FF | 16.16:1 | 4.5:1 |
+| HP: teks redup (#4A5878) di latar | #4A5878 | #F6F9FF | 6.73:1 | 4.5:1 |
+| HP: teks redup di kartu | #4A5878 | #FFFFFF | 7.10:1 | 4.5:1 |
+| Tombol utama: putih di hijau #15803D | #FFFFFF | #15803D | 5.02:1 | 4.5:1 |
+| Lencana A: putih di hijau | #FFFFFF | #15803D | 5.02:1 | 4.5:1 |
+| Lencana B: navy di oranye #F97316 | #0B1B3A | #F97316 | 6.08:1 | 4.5:1 |
+| Lencana C: putih di biru #1D4ED8 | #FFFFFF | #1D4ED8 | 6.70:1 | 4.5:1 |
+| Teks oranye tua #C2570C di latar (judul besar) | #C2570C | #F6F9FF | 4.27:1 | 3:1 |
+| Banner pesan: putih di navy | #FFFFFF | #0B1B3A | 17.04:1 | 7:1 |
+| Pesan kesalahan #9A3412 di latar | #9A3412 | #F6F9FF | 6.93:1 | 4.5:1 |
