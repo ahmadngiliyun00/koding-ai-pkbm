@@ -64,6 +64,18 @@ function scratchDiagram(){
   <div class="scr-s"><b>3</b>Panggung<div class="scr-bar">${FLAG}<i class="stop"></i></div><small>bendera hijau dan stop merah</small></div>
   <div class="scr-t"><b>4</b>Tokoh dan latar</div></div>`;
 }
+/* ---------- bagian (bab) ---------- */
+const MULAI_MENIT = 8*60;   // acara mulai 08.00
+const BAB = SLIDES.map((s,i)=>s.type==="bab" ? i : -1).filter(i=>i>=0);
+const BTOT = BAB.length;
+const CUM = []; { let acc = 0; SLIDES.forEach(s=>{ CUM.push(acc); acc += s.dur || 0; }); }
+const bagianOf = i => BAB.filter(b=>b<=i).length;            // 0 = Pembuka
+const bagianNama = n => n===0 ? "Pembuka" : SLIDES[BAB[n-1]].bagian.nama;
+const bagianInfo = i => { const n = bagianOf(i); return {n, nama:bagianNama(n), total:BTOT}; };
+const bagianMulai = n => n===0 ? 0 : BAB[n-1];
+const bagianAkhir = n => n>=BTOT ? SLIDES.length-1 : BAB[n]-1;
+const bagianDur = n => { let t = 0; for(let i=bagianMulai(n); i<=bagianAkhir(n); i++) t += SLIDES[i].dur || 0; return t; };
+const jam = m => String(Math.floor(m/60)).padStart(2,"0") + "." + String(m%60).padStart(2,"0");
 const R = {
   hero: s => `<div class="twocol"><div class="txt">
       <span class="badge" style="align-self:flex-start;font-size:24px"><i class="dot"></i>PKBM Wina Kota Cirebon</span>
@@ -107,6 +119,8 @@ const R = {
     <div class="txt" style="align-items:flex-start;width:640px"><h2>Istirahat dulu <span class="hl-g">ya</span></h2><div class="backat badge" style="font-size:34px;padding:8px 24px">${IC("clock")}Lanjut pukul <b class="bt">--.--</b></div>
     <div class="card fact"><small>Tahukah kamu?</small><div class="ft">${FACTS[0]}</div></div><p class="backn">${DOA}</p></div></div>`,
   mission: s => missionHTML(s),
+  agenda: s => `<h2>${s.head}</h2><ol class="agl">${BAB.map((bi,k)=>{ const b = SLIDES[bi]; return `<li><span class="agn">${k+1}</span><span class="agi">${IC(b.icon)}</span><span class="agt">${b.bagian.nama}</span><span class="agm">${jam(MULAI_MENIT + CUM[bi])}</span><span class="agd">${bagianDur(k+1)} menit</span></li>`; }).join("")}</ol>`,
+  bab: s => { const n = s.bagian.n; return `<span class="badge b babtop">Bagian ${n} dari ${BTOT}</span><div class="babmain"><span class="babico">${IC(s.icon)}</span><h2>${s.bagian.nama}</h2></div><p class="babp">${s.awal || "Di bagian ini kita belajar:"} ${s.belajar}.</p><span class="badge o babdur">${IC("clock")}Sekitar ${bagianDur(n)} menit</span><ol class="stp">${BAB.map((bi,k)=>{ const c = k+1<n ? "done" : k+1===n ? "cur" : "nx"; return `<li class="${c}"><span class="sc">${c==="done" ? IC("check") : k+1}</span><span>${SLIDES[bi].bagian.pendek}</span></li>`; }).join("")}</ol>`; },
   code: s => `<h2>${s.head}</h2><div class="codewrap"><div class="ed"><div class="row pre">${s.presets.map((p,i)=>`<button class="btn alt" data-pre="${i}">${p[0]}</button>`).join("")}<button class="btn alt" data-pre="r">${IC("rotate-ccw")} Atur ulang</button></div><textarea id="codein" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
     <div class="pv"><div class="pvh">${IC("monitor-play")} Hasil</div><iframe id="codeout" sandbox="allow-scripts" title="Hasil kode"></iframe></div></div>`,
   winner: s => `<div class="titlerow">${ILLU.trophy()}<h2 id="winner">Semua hebat!</h2></div><div class="bcols" id="bcols"></div><p>Hari ini kalian sudah jadi <b>programmer muda</b>.</p>`,
@@ -118,6 +132,7 @@ const root = $("#stage");
 const DECK_HTML = SLIDES.map((s,i)=>`<section class="slide t-${s.type}" data-i="${i}">${R[s.type](s)}</section>`).join("");
 root.insertAdjacentHTML("beforeend", DECK_HTML);
 const slides = [...document.querySelectorAll(".slide")];
+$("#prog").innerHTML = Array.from({length:BTOT+1}, (_,k)=>`<i style="flex:${bagianAkhir(k)-bagianMulai(k)+1}"><b></b></i>`).join("");
 
 let current = 0, players = [], groups = [], hostKey = "", lastSeq = null, sd = null, mode = "hp", revealedSet = new Set();
 let cfg = {bg:true, mute:false}, tmv = null, tmAt = 0;
@@ -211,8 +226,8 @@ async function publish(){
       else if(s.type==="mission") body = {type:"mission", tid:s.tid, dur:s.seconds, mid:s.mid, stage:s.stage};
       else if(s.type==="break") body = {type:"break", tid:s.tid, dur:s.seconds};
       else if(["ask","pulse","feedback","winner"].includes(s.type)) body = {type:s.type};
-      await api({action:"slide", sid:s.id, ...body});
-      await api({action:"cur", i:idx, n:SLIDES.length, title:s.title, type:s.type, notes:s.notes});
+      await api({action:"slide", sid:s.id, bagian:bagianInfo(idx), ...body});
+      await api({action:"cur", i:idx, n:SLIDES.length, title:s.title, type:s.type, notes:s.notes, bagian:bagianInfo(idx), bagianList:BAB.map((bi,k)=>({i:bi, n:k+1, nama:bagianNama(k+1)}))});
     }while(pubAgain);
   }catch(e){ pubAgain = false; }
   pubBusy = false;
@@ -270,7 +285,13 @@ function show(n){
   current = Math.max(0, Math.min(slides.length-1, n));
   slides.forEach((s,i)=>s.classList.toggle("on", i===current));
   $("#num").innerHTML = `<b>${String(current+1).padStart(2,"0")}</b> / ${slides.length}`;
-  $("#prog").style.width = ((current+1)/slides.length*100) + "%";
+  { const bi = bagianInfo(current);
+    $("#bgchip").textContent = bi.n===0 ? "Pembuka" : "Bagian " + bi.n + ": " + bi.nama;
+    $("#prog").querySelectorAll("i").forEach((seg,k)=>{
+      const a0 = bagianMulai(k), a1 = bagianAkhir(k), n = a1-a0+1;
+      seg.classList.toggle("cur", k===bi.n);
+      seg.firstChild.style.width = (current>a1 ? 100 : current<a0 ? 0 : (current-a0+1)/n*100) + "%";
+    }); }
   const d = SLIDES[current];
   $("#ctl").querySelector("[data-cmd=reveal]").hidden = d.type!=="quiz";
   $("#ctl").querySelector("[data-cmd=timer]").hidden = !(d.type==="quiz" || d.tid);
@@ -541,6 +562,7 @@ function command(c){
   else if(c==="prev") show(current-1);
   else if(c==="reveal") reveal();
   else if(c==="party") party(true);
+  else if(/^goto:\d+$/.test(c)) show(parseInt(c.slice(5), 10));
   else if(c==="konf-kecil" || c==="konf-sedang" || c==="konf-besar") konfeti(c.slice(5));
   else if(["timer","timerreset","lock","pulse","train"].includes(c)) return;
   else if(!running && SLIDES[current].type==="game"){

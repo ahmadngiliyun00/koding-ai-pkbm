@@ -10,7 +10,7 @@ if (!m) { console.error("SLIDES tidak ditemukan"); process.exit(2); }
 const SLIDES = new Function("DOA", "return " + m[1])("");
 const KIND = {quiz:"kuis", poll:"poll", word:"kata", mission:"misi", break:"jeda", code:"demo", game:"demo",
   split:"materi", cards:"materi", flow:"materi", blocks:"materi", timeline:"materi",
-  hero:"lain", intro:"lain", join:"lain", ask:"lain", pulse:"lain", winner:"lain", feedback:"lain", end:"penutup"};
+  hero:"lain", bab:"bab", agenda:"bab", intro:"lain", join:"lain", ask:"lain", pulse:"lain", winner:"lain", feedback:"lain", end:"penutup"};
 const errs = [];
 const kinds = SLIDES.map(s => KIND[s.type] || "lain");
 const idx = Object.fromEntries(SLIDES.map((s,i) => [s.id, i]));
@@ -60,6 +60,13 @@ if (jb) { let cnt = 0; for (let k = jb.start-1; k >= 0 && cnt < 3; k--) { if (is
 // 4. poll dan kata tidak lebih dari 2 berurutan
 let run = 0;
 kinds.forEach((k,i) => { if (k==="poll" || k==="kata") { run++; if (run > 2) errs.push(`lebih dari 2 interaksi berurutan di slide ${i+1}`); } else run = 0; });
+// 4b. slide bab: tepat satu per bagian, nomor berurutan, agenda ada dan berada sebelum bab pertama
+const babs = SLIDES.filter(s => s.type==="bab");
+babs.forEach((b,i) => { if (!b.bagian || b.bagian.n !== i+1) errs.push(`bab ${b.id}: nomor bagian harus ${i+1}`); if (!b.belajar) errs.push(`bab ${b.id}: belajar kosong`); });
+if (new Set(babs.map(b => b.bagian && b.bagian.nama)).size !== babs.length) errs.push("nama bagian ganda");
+const ia = SLIDES.findIndex(s => s.type==="agenda");
+if (ia < 0) errs.push("slide agenda tidak ada"); else if (babs.length && ia > SLIDES.indexOf(babs[0])) errs.push("agenda harus sebelum bab pertama");
+for (let i = 1; i < SLIDES.length; i++) if (SLIDES[i].type==="bab" && SLIDES[i-1].type==="bab") errs.push("dua slide bab berurutan");
 // 5. total durasi
 const total = SLIDES.reduce((a,s) => a + (s.dur || 0), 0);
 if (total !== 210) errs.push(`total durasi ${total} menit (harus 210)`);
@@ -69,6 +76,7 @@ SLIDES.forEach(s => { if (!s.notes || s.notes.length < 40) errs.push(`catatan pe
 if (quizzes.length < QUIZ_V11) errs.push(`jumlah kuis ${quizzes.length} kurang dari ${QUIZ_V11} (v1.1)`);
 const counts = {}; kinds.forEach(k => counts[k] = (counts[k]||0)+1);
 console.log("Slide:", SLIDES.length, "| kuis:", quizzes.length, "| durasi:", total, "menit |", JSON.stringify(counts));
+console.log("Bagian:", babs.map(b => b.bagian.n + "=" + b.bagian.nama).join(" | "));
 console.log("Blok kuis:", all.map(b => b.ids.join("+")).join("  "));
 if (errs.length) { console.log("RITME-LINT GAGAL:\n- " + errs.join("\n- ")); process.exit(1); }
 console.log("RITME-LINT: LULUS");

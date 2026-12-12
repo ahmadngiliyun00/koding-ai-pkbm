@@ -13,7 +13,7 @@ APP = open(SC + "/deck_app.js", encoding="utf-8").read().replace("%%PHOTO%%", ph
 
 chrome = """<div class="bgmesh"></div><div id="bgl"></div>
 <div id="top"><div class="l"><span class="logo">N</span><span>Mas Ilyun | Informatika UIM</span><span class="badge o" id="lbl">LATIHAN</span></div>
-<div class="r"><span class="badge off" id="lockb"><i class="dot"></i>Jawaban dikunci</span><span id="num"></span><span class="badge"><i class="dot"></i><span id="score">0 peserta bergabung</span></span></div><div id="prog"></div></div>"""
+<div class="r"><span class="badge b" id="bgchip"></span><span class="badge off" id="lockb"><i class="dot"></i>Jawaban dikunci</span><span id="num"></span><span class="badge"><i class="dot"></i><span id="score">0 peserta bergabung</span></span></div><div id="prog"></div></div>"""
 tail = """<div id="rxl"></div>
 <div id="qover"><span class="badge b">{{i:message-circle}}Pertanyaan untuk Mas Ilyun</span><div id="qtext"></div><div id="qmeta"></div></div>
 <div id="pbox"><h4>Cek paham: sudah paham?</h4>

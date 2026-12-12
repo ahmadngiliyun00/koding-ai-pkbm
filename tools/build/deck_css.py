@@ -9,7 +9,11 @@ body{background:var(--bg);overflow:hidden;font-family:var(--body);color:var(--te
 #top .r{display:flex;align-items:center;gap:14px}
 #num{font:700 24px var(--head);color:var(--dim)}
 #num b{color:var(--text)}
-#prog{position:absolute;left:0;bottom:-2px;height:4px;width:0;background:var(--green);transition:width .5s}
+#prog{position:absolute;left:0;right:0;bottom:-2px;height:6px;display:flex;gap:3px}
+#prog i{display:block;position:relative;overflow:hidden;background:var(--line)}
+#prog i b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--green);transition:width .4s}
+#prog i.cur b{background:var(--blue)}
+#bgchip{max-width:360px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block}
 #top .badge{font-size:20px;padding:4px 14px}
 #lockb{display:none}
 .locked #lockb{display:inline-flex}
@@ -302,4 +306,36 @@ p b,.card b{color:var(--text);font-weight:700}
 #stage.nobg #bgl,#stage.paused #bgl{display:none}
 .bgmesh{position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(520px 380px at 0% 100%,rgba(21,128,61,.10),transparent 70%),radial-gradient(520px 380px at 100% 0%,rgba(29,78,216,.10),transparent 70%),radial-gradient(420px 320px at 100% 100%,rgba(249,115,22,.09),transparent 70%)}
 @media (prefers-reduced-motion:reduce){#bgl i{animation:none!important;opacity:var(--o)}}
+
+/* agenda dan pembatas bab */
+.t-agenda{gap:6px}.t-agenda h2{font-size:48px}
+.agl{list-style:none;display:flex;flex-direction:column;gap:5px;width:880px;text-align:left}
+.agl li{display:flex;align-items:center;gap:16px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:2px 18px;min-height:50px;font:700 27px var(--head)}
+.agn{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 22px var(--head);flex:none}
+.agi{width:34px;height:34px;color:var(--blue);flex:none}.agi svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.agt{flex:1}
+.agm{font:700 26px var(--body);color:var(--dim)}
+.agd{font:600 24px var(--body);color:var(--dim);width:150px;text-align:right}
+.t-bab{gap:16px}
+.babmain{display:flex;align-items:center;gap:22px}
+.babico{width:96px;height:96px;border-radius:26px;background:var(--surface);border:3px solid var(--navy);color:var(--blue);display:grid;place-items:center;flex:none}
+.babico svg{width:60px;height:60px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.t-bab h2{font-size:58px}
+.babtop{font-size:28px;padding:6px 22px}
+.babp{font:500 30px/1.3 var(--body);max-width:1000px}
+.babdur{font-size:26px;padding:6px 20px}
+.stp{list-style:none;display:flex;gap:0;margin-top:14px}
+.stp li{display:flex;flex-direction:column;align-items:center;gap:6px;width:136px;position:relative;font:700 22px var(--body);color:var(--dim)}
+.stp li::before{content:"";position:absolute;top:21px;right:50%;width:100%;height:4px;background:var(--line)}
+.stp li:first-child::before{display:none}
+.stp li.done::before,.stp li.cur::before{background:var(--green)}
+.sc{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--dim);font:800 24px var(--head);position:relative;z-index:1}
+.sc svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.stp li.done .sc{background:var(--green);color:#fff}
+.stp li.cur .sc{background:var(--blue);color:#fff;box-shadow:0 0 0 5px #DCE6FF}
+.stp li.cur{color:var(--text)}
+.slide.on.t-bab .babmain,.slide.on.t-bab .babp,.slide.on.t-bab .stp,.slide.on.t-bab .babtop,.slide.on.t-bab .babdur{animation:babin .5s ease-out both}
+.slide.on.t-bab .babp{animation-delay:.1s}.slide.on.t-bab .babdur{animation-delay:.15s}.slide.on.t-bab .stp{animation-delay:.2s}
+@keyframes babin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on.t-bab *{animation:none!important}#prog i b{transition:none}}
 """

@@ -202,3 +202,19 @@ Catatan penyesuaian: ukuran huruf minimum deck diturunkan (lihat KEPUTUSAN.md bu
 | G18 | bentuk.zip: 3 kelas x 40 gambar plus uji, di bawah 2 MB, terunduh dari deck dan peserta, kartu PDF ada | LULUS | kelas 40/40/40, uji 6, ukuran 128 KB, unduh HTTP 200, tombol di deck=true, di peserta=true, langkah Upload=true, Opsi C=true, PDF kartu=true |
 
 Tangkapan layar ada di folder `laporan-visual/` (tidak ikut git dan tidak ikut deploy).
+
+## Hasil uji v1.2.1 (2026-12-12): konfeti dan bagian
+
+Konfeti (uji `tools/build/pw/konfeti.mjs`, analisis `kfan.py`, lembar kontak di `laporan-visual/`):
+- Deck 1920x1080, preset `besar`, tangkapan layar pada detik 0,3 sampai 11. Partikel jelas terlihat pada detik 1,5, 3, dan 4,5 (sekitar 5 sampai 8 persen layar berisi konfeti, 250 sampai 330 partikel). Lebar partikel rata-rata 22 sampai 27 px (syarat minimal 20 px). Pada 1440x900 sekitar 19 px.
+- Ledakan gantian: pada detik 0,3 dan 0,55 sisi kanan lebih padat lalu kiri menyusul. Hujan dari atas: persentase di sepertiga atas layar naik dari 0,4 persen (detik 1,5) menjadi 6 persen (detik 6). Ledakan penutup tampak pada detik 7,5 (sekitar 11 persen).
+- Detik 9 dan sesudahnya: kanvas bersih (selisih sisa hanya elemen antarmuka yang bergerak, bukan konfeti). Karena kanvas kini dipindah ke worker, G5 tidak lagi membaca piksel kanvas.
+- `sedang` bersih sebelum detik 4 dan `kecil` (HP 390x844) bersih sebelum detik 5.
+- `kfre.mjs`: tiga pemicu beruntun, `K` dan `Shift+K`, pemicu ulang saat berjalan (tidak bertumpuk), tombol Lanjut tetap bekerja saat konfeti berjalan, tanpa error konsol.
+
+Bagian (uji `bab.mjs`, `bab2.mjs`):
+- 7 slide bab, nomor berurutan, urutan di agenda sama dengan urutan slide, total tetap 210 menit (66 slide). Chip header benar di seluruh 66 slide (nol selisih), batang kemajuan 8 ruas.
+- Peserta menerima nama bagian dan banner "Sekarang: Koding" (hilang setelah 3 detik). Remote menampilkan bagian sekarang dan 7 tombol lompat: ketukan pertama tidak memindahkan deck, ketukan kedua pindah ke slide bab, ketukan pertama yang dibiarkan 4 detik dibatalkan.
+- `ritme-lint`: LULUS (66 slide, 14 kuis, 210 menit, tambahan pemeriksaan bab dan agenda). `overflow-lint`: BERSIH di 5 ukuran termasuk 1280x720, 1440x900, dan 1920x1080, nol error konsol.
+
+Regresi: suite lama 28 dari 28 lulus, G1 sampai G18 14 lulus, 0 gagal (dua error konsol CSP di G12 disengaja). Smoke test produksi dijalankan setelah deploy (lihat bawah bila ditambahkan).

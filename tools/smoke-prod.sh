@@ -8,7 +8,7 @@ KEY="$(ssh "$HOST" "grep -o \"'[^']*'\" /www/wwwroot/save.ngiliyun.my.id/koding/
 ok=0; bad=0
 chk(){ if [ "$2" = "1" ]; then echo "LULUS $1"; ok=$((ok+1)); else echo "GAGAL $1"; bad=$((bad+1)); fi; }
 code(){ curl -s -o /dev/null -w "%{http_code}" "$BASE/$1"; }
-for p in "" deck.html remote.html index.html vendor/confetti.browser.min.js misi-assets/bentuk.zip fonts/bricolage-grotesque-latin-wght-normal.woff2; do
+for p in "" deck.html remote.html index.html vendor/confetti.browser.min.js vendor/konfeti-preset.js misi-assets/bentuk.zip fonts/bricolage-grotesque-latin-wght-normal.woff2; do
   [ "$(code $p)" = "200" ] && r=1 || r=0; chk "200 $p" $r
 done
 for p in data.php config.php db.json.php CLAUDE.md README-DEPLOY.md KEPUTUSAN.md; do

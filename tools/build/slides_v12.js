@@ -6,10 +6,16 @@ const SLIDES = [
   // A. Pembuka
   {type:"hero", id:"hero", dur:1, title:"Judul", notes:"Assalamu'alaikum warahmatullahi wabarakatuh. Selamat datang di Pelatihan Koding dan Kecerdasan Artifisial. Hari ini kita belajar sambil bermain, jadi siapkan semangat dan kerja sama kelompok. Mari mulai dengan bismillah."},
   {type:"intro", id:"intro", dur:2, title:"Perkenalan", notes:"Perkenalkan, nama saya Ahmad Ngiliyun, panggil saja Mas Ilyun. Saya dosen Informatika di Universitas Insan Mahardika. Pekerjaan saya membuat aplikasi dan AI. Hari ini kita melakukan tiga hal: belajar AI, belajar koding, lalu praktik membuat sendiri. Ceritakan satu pengalaman singkat pertama kali berhasil membuat program."},
-  {type:"join", id:"join", dur:3, title:"Gabung", notes:"Pastikan semua kelompok sudah masuk. Mode HP aktif: tunjukkan QR dan minta siswa mengetik nama panggilan lalu memilih kelompok. Mode HP nonaktif: bacakan alamat dan kode, lalu minta satu laptop per kelompok membukanya. Tunggu sampai jumlah peserta sesuai."},
+  {type:"join", id:"join", dur:2, title:"Gabung", notes:"Pastikan semua kelompok sudah masuk. Mode HP aktif: tunjukkan QR dan minta siswa mengetik nama panggilan lalu memilih kelompok. Mode HP nonaktif: bacakan alamat dan kode, lalu minta satu laptop per kelompok membukanya. Tunggu sampai jumlah peserta sesuai."},
   {type:"split", id:"aturan", dur:2, title:"Aturan main", head:"Aturan <span class=\"hl-g\">main</span> kita", extra:"abc",
     points:[["laptop","Jawab lewat perangkat kelompokmu","g"],["users","Kerja sama, satu laptop tiga teman bergantian","b"],["smile","Salah itu tidak apa-apa","o"],["shield-check","Saling menghargai, tidak menulis kata kasar","g"]],
     notes:"Jelaskan empat aturan singkat. Tekankan bahwa salah itu bagian dari belajar dan jawaban harus jujur. Tunjukkan lencana A hijau, B oranye, dan C biru supaya semua tahu pilihan jawabannya."},
+  {type:"agenda", id:"agenda", dur:1, title:"Agenda hari ini", head:"Agenda <span class=\"hl-g\">hari ini</span>",
+    notes:"Hari ini kita punya beberapa bagian. Kita mulai dari yang pertama."},
+  // B. Bagian 1
+  {type:"bab", id:"bab1", dur:1, title:"Bagian 1: Kecerdasan Artifisial", bagian:{n:1, nama:"Kecerdasan Artifisial", pendek:"KA"}, icon:"brain-circuit", belajar:"apa itu kecerdasan artifisial, bagaimana mesin belajar dari data, dan kenapa AI bisa salah",
+    notes:"Kita mulai dari bagian pertama. Pertama kita kenalan dengan kecerdasan artifisial, atau AI, yang sudah ada di sekitar kita."},
+
   {type:"poll", id:"po1", dur:2, title:"Polling pembuka", icon:"bar-chart-3", q:"Siapa yang pernah memakai AI, misalnya asisten suara atau filter kamera?", options:["Sering","Pernah sekali","Belum pernah"],
     notes:"Polling tanpa jawaban benar. Lihat bar hasilnya dan komentari singkat. Banyak yang belum sadar bahwa filter kamera dan asisten suara adalah AI."},
   {type:"word", id:"w1", dur:2, title:"Satu kata tentang AI", prompt:"Satu kata tentang AI", head:"Satu kata tentang <span class=\"hl-b\">AI</span>",
@@ -21,7 +27,7 @@ const SLIDES = [
   {type:"cards", id:"b2", dur:3, title:"KA di sekitarmu", head:"KA di <span class=\"hl-g\">sekitarmu</span>", grid:3,
     items:[["circle-play","Rekomendasi video","Video cocok seleramu","g"],["languages","Terjemahan","Ubah bahasa cepat","b"],["scan-face","Pengenal wajah","Kamera tahu wajah","o"],["mic","Asisten suara","Menjawab perintah","g"],["camera","Filter kamera","Menempel wajah lucu","b"],["smartphone","Kunci wajah HP","Buka HP dengan wajah","o"]],
     notes:"Ada enam contoh AI di sekitar kita. Tanya satu per satu: mana yang sudah pernah dipakai? Tekankan bahwa semuanya belajar dari banyak contoh, bukan diberi aturan satu per satu."},
-  {type:"cards", id:"b3", dur:3, title:"Bagaimana mesin belajar", head:"Bagaimana mesin <span class=\"hl-g\">belajar</span>?", lead:"Seperti santri menghafal contoh soal, lalu mengerjakan soal baru.", arrows:true, illu:"apples",
+  {type:"cards", id:"b3", dur:2, title:"Bagaimana mesin belajar", head:"Bagaimana mesin <span class=\"hl-g\">belajar</span>?", lead:"Seperti santri menghafal contoh soal, lalu mengerjakan soal baru.", arrows:true, illu:"apples",
     items:[["layers","1. Contoh","Banyak foto apel dan jeruk","b"],["search","2. Pola","Apel bulat dan bertangkai","g"],["target","3. Tebakan","Gambar baru: apel atau jeruk?","o"]],
     notes:"Mesin belajar dalam tiga langkah. Contoh: ia melihat banyak foto apel dan jeruk, masing-masing sudah diberi nama. Pola: ia mencari ciri yang membedakan. Tebakan: diberi gambar baru, ia menebak. Semakin banyak dan beragam contohnya, semakin baik tebakannya."},
   {type:"split", id:"b4", dur:3, title:"Data adalah bahan belajar", head:"Data adalah <span class=\"hl-b\">bahan belajar</span>", illu:"book",
@@ -44,6 +50,9 @@ const SLIDES = [
     points:[["apple","Dilatih hanya dengan foto apel merah","g"],["eye","Melihat apel hijau, lalu bingung","o"],["lightbulb","Contoh kurang beragam membuat AI keliru","b"]],
     notes:"Bayangkan AI hanya dilatih dengan foto apel merah. Saat melihat apel hijau, ia bisa menyangka itu bukan apel. Pesannya: contoh yang kurang beragam membuat AI keliru. Karena itu kita harus selalu memeriksa jawaban AI."},
   // C. Koding
+  // C. Bagian 2
+  {type:"bab", id:"bab2", dur:1, title:"Bagian 2: Koding", bagian:{n:2, nama:"Koding", pendek:"Koding"}, icon:"code", belajar:"apa itu kode, algoritma, dan tiga jurus koding: urutan, perulangan, dan percabangan",
+    notes:"Tadi kita sudah kenal AI. Sekarang kita pindah ke koding. Ingat, AI itu dibuat dengan kode."},
   {type:"cards", id:"c1", dur:3, title:"Apa itu kode", head:"Apa itu <span class=\"hl-g\">kode</span>?", lead:"Komputer hanya <b>mengikuti instruksi</b>. Instruksi itu ditulis dengan <b>bahasa pemrograman</b>.",
     items:[["puzzle","Scratch","Menyusun blok","g","kata \"Halo\"\n(blok ungu)"],["terminal","Python","Mudah dibaca","b","print(\"Halo\")"],["globe","JavaScript","Untuk halaman web","o","alert(\"Halo\")"]],
     notes:"Komputer tidak bisa menebak maksud kita. Ia hanya mengikuti instruksi yang ditulis rapi. Bahasa pemrograman adalah cara menulis instruksi itu. Hari ini kita pakai Scratch karena menyusun blok seperti bermain Lego. Python dan JavaScript tampil sebagai contoh bahwa ketiganya mengatakan hal yang sama dengan tulisan berbeda."},
@@ -74,7 +83,7 @@ const SLIDES = [
   {type:"split", id:"c5b", dur:2, title:"Dua pilihan", head:"Dua pilihan: <span class=\"hl-b\">JIKA</span> dan <span class=\"hl-b\">JIKA TIDAK</span>", compare:true,
     cols:[["Syarat benar","Jalankan pilihan pertama","JIKA nilai >= 70\nMAKA lulus","g"],["Syarat salah","Jalankan pilihan kedua","JIKA TIDAK\nMAKA belajar lagi","o"]],
     notes:"Percabangan bisa punya dua pilihan. Jika syarat benar, jalankan yang pertama. Jika tidak, jalankan yang kedua. Contoh nilai, contoh cuaca, contoh jam. Minta satu kelompok menyebut contoh lain."},
-  {type:"code", id:"c6", dur:5, title:"Demo kode langsung", head:"Coba ubah <span class=\"hl-g\">kodenya</span>",
+  {type:"code", id:"c6", dur:4, title:"Demo kode langsung", head:"Coba ubah <span class=\"hl-g\">kodenya</span>",
     presets:[
       ["Halo dunia", "<h1>Halo, dunia!</h1>\n<p>Ini halaman pertamaku.</p>"],
       ["Ganti warna", "<h1 style=\"color:green\">Halo, Cirebon!</h1>\n<p style=\"color:blue\">Ganti kata green atau blue dengan red, orange, atau purple.</p>"],
@@ -86,16 +95,25 @@ const SLIDES = [
   {type:"game", id:"game", dur:4, title:"Game robot", head:"Bantu <span class=\"hl-g\">Robot</span> mengambil <span class=\"hl-o\">Buku</span>",
     notes:"Susun perintah arah lalu jalankan. Gunakan tab Game robot di remote atau tombol di layar. Ada tiga level. Ajak kelompok berdiskusi sebelum menekan perintah. Kalau robot menabrak, tanya kenapa dan perbaiki urutannya."},
   // D. Jeda
-  {type:"break", id:"jeda", dur:10, title:"Istirahat", seconds:600, tid:"t-jeda", notes:"Istirahat sepuluh menit. Ajak membaca doa, minum, ke kamar kecil. Minta ustadz atau pendamping membantu mengumpulkan siswa. Tekan Timer di remote untuk memulai hitung mundur, dan lihat jumlah yang sudah kembali di tab Peserta."},
+  // D. Bagian 3
+  {type:"bab", id:"bab3", dur:1, title:"Bagian 3: Jeda", bagian:{n:3, nama:"Jeda", pendek:"Jeda"}, icon:"clock", awal:"Di bagian ini kita", belajar:"istirahat sebentar, minum, ke kamar kecil, dan berdoa sebelum lanjut praktik",
+    notes:"Otak juga butuh istirahat. Kita jeda sebentar, minum dan ke kamar kecil, lalu kembali tepat waktu untuk praktik."},
+  {type:"break", id:"jeda", dur:9, title:"Istirahat", seconds:600, tid:"t-jeda", notes:"Istirahat sepuluh menit. Ajak membaca doa, minum, ke kamar kecil. Minta ustadz atau pendamping membantu mengumpulkan siswa. Tekan Timer di remote untuk memulai hitung mundur, dan lihat jumlah yang sudah kembali di tab Peserta."},
   // E. Misi 1
+  // E. Bagian 4
+  {type:"bab", id:"bab4", dur:1, title:"Bagian 4: Misi 1 Teachable Machine", bagian:{n:4, nama:"Misi 1 Teachable Machine", pendek:"Misi 1"}, icon:"bot", awal:"Di bagian ini kita", belajar:"praktik melatih model AI sendiri dengan Teachable Machine",
+    notes:"Sekarang saatnya praktik. Di misi pertama, kalian melatih AI sendiri. Siapkan laptop kelompok."},
   {type:"cards", id:"e1", dur:4, title:"Cara kerja Teachable Machine", head:"Melatih AI itu <span class=\"hl-g\">tiga langkah</span>", arrows:true, lead:"Teachable Machine membuat kamu bisa melatih AI tanpa menulis kode.",
     items:[["images","1. Kumpulkan data","Contoh gambar tiap kelas","b"],["dumbbell","2. Latih","Klik Train Model","g"],["target","3. Uji","Coba gambar baru","o"]],
     notes:"Sebelum praktik, jelaskan tiga langkah. Kumpulkan contoh gambar tiap kelas, latih modelnya, lalu uji dengan gambar baru. Model berjalan di peramban, jadi contoh tetap di perangkat kecuali sengaja disimpan. Pilih salah satu dari tiga opsi sesuai perangkat kelompok."},
-  {type:"mission", id:"e2", dur:25, title:"Misi 1: Teachable Machine", head:"Misi 1: Latih AI buatan <span class=\"hl-b\">kelompokmu</span>", mid:"tm", stage:0, tid:"m-tm", seconds:1500,
+  {type:"mission", id:"e2", dur:24, title:"Misi 1: Teachable Machine", head:"Misi 1: Latih AI buatan <span class=\"hl-b\">kelompokmu</span>", mid:"tm", stage:0, tid:"m-tm", seconds:1500,
     notes:"Bagikan tugas dalam kelompok: satu mengoperasikan, satu merekam atau memilih gambar, satu mencatat. Kelompok yang punya webcam pilih Opsi A. Yang tidak punya webcam pilih Opsi B (foto bentuk) atau Opsi C (tanpa perangkat). Foto tangan saja, jangan wajah. Bila kamera ditolak, klik ikon gembok di bilah alamat dan izinkan kamera. Bila internet lambat, pindah ke Opsi C. Mulai hitung mundur dari remote."},
   {type:"word", id:"e3", dur:3, title:"Kapan AI salah tebak", prompt:"Kenapa AI-mu salah tebak?", head:"Kenapa AI bisa <span class=\"hl-o\">salah</span>?", notes:"Minta satu atau dua kata dari tiap kelompok. Hubungkan dengan contoh apel dan data: contoh kurang, cahaya gelap, latar berbeda, posisi berbeda."},
   {type:"poll", id:"po3", dur:2, title:"Refleksi", icon:"message-square", q:"AI kelompokmu paling sering salah karena...", options:["Contoh kurang banyak","Cahaya atau latar berbeda","Posisi atau ukuran berbeda"], notes:"Lihat penyebab yang paling banyak dipilih dan kaitkan dengan materi Data adalah bahan belajar."},
   // F. Misi 2
+  // F. Bagian 5
+  {type:"bab", id:"bab5", dur:1, title:"Bagian 5: Misi 2 Scratch", bagian:{n:5, nama:"Misi 2 Scratch", pendek:"Misi 2"}, icon:"puzzle", awal:"Di bagian ini kita", belajar:"praktik membuat gerakan dan permainan dengan Scratch, tahap demi tahap",
+    notes:"Misi pertama selesai. Sekarang misi kedua: kita membuat program sendiri dengan Scratch, pelan-pelan tahap demi tahap."},
   {type:"mission", id:"f0", dur:4, title:"Misi 2, tahap 0: Kenali layar", head:"Misi 2: Kenali <span class=\"hl-g\">layar Scratch</span>", mid:"sc", stage:0, tid:"m-sc0", seconds:180, diagram:true,
     notes:"Buka Scratch bersama. Tunjukkan lima bagian layar: palet blok, area skrip, panggung, daftar tokoh, dan bendera hijau serta tombol stop. Bahasa bisa diganti lewat menu Settings, lalu Language. Tidak perlu akun. Beri waktu tiga menit."},
   {type:"mission", id:"f1", dur:8, title:"Misi 2, tahap 1: Gerak", head:"Tahap 1: Buat tokoh <span class=\"hl-b\">bergerak</span>", mid:"sc", stage:1, tid:"m-sc1", seconds:480,
@@ -104,10 +122,13 @@ const SLIDES = [
     notes:"Ini tahap tersulit untuk pemula: memindahkan blok ke dalam forever. Contohkan sekali. Ingatkan tombol stop merah untuk menghentikan. Kalau tokoh terbalik saat memantul, jelaskan itu normal."},
   {type:"mission", id:"f3", dur:8, title:"Misi 2, tahap 3: Bicara", head:"Tahap 3: Buat tokoh <span class=\"hl-o\">bicara</span>", mid:"sc", stage:3, tid:"m-sc3", seconds:480,
     notes:"Blok say harus ditempel sebelum forever. Kalau ditaruh sesudahnya tidak akan pernah dijalankan, karena forever tidak pernah selesai. Ini pelajaran urutan yang bagus."},
-  {type:"mission", id:"f4", dur:10, title:"Misi 2, tahap 4: Tantangan", head:"Tahap 4: <span class=\"hl-b\">Tantangan</span> bebas", mid:"sc", stage:4, tid:"m-sc4", seconds:600,
+  {type:"mission", id:"f4", dur:9, title:"Misi 2, tahap 4: Tantangan", head:"Tahap 4: <span class=\"hl-b\">Tantangan</span> bebas", mid:"sc", stage:4, tid:"m-sc4", seconds:600,
     notes:"Kelompok yang cepat mengganti latar dan menambah tokoh. Boleh menambah tantangan bonus: tokoh bergerak saat tombol panah ditekan. Ingatkan menyimpan hasil dan menunjukkannya ke Mas Ilyun."},
   // G. AI dan keselamatan
-  {type:"split", id:"g1", dur:4, title:"AI bisa salah dan keliru", head:"AI bisa <span class=\"hl-o\">keliru</span>, jadi <span class=\"hl-g\">cek dulu</span>", illu:"shield",
+  // G. Bagian 6
+  {type:"bab", id:"bab6", dur:1, title:"Bagian 6: AI dan keselamatan", bagian:{n:6, nama:"AI dan keselamatan", pendek:"Aman"}, icon:"shield-check", belajar:"menjaga data pribadi, kata sandi, dan adab memakai AI dengan benar",
+    notes:"Sebelum selesai, ada satu hal penting: cara memakai AI dan internet dengan aman dan sopan."},
+  {type:"split", id:"g1", dur:3, title:"AI bisa salah dan keliru", head:"AI bisa <span class=\"hl-o\">keliru</span>, jadi <span class=\"hl-g\">cek dulu</span>", illu:"shield",
     points:[["message-square-warning","Jawaban bisa salah tetapi terdengar meyakinkan","o"],["scale","Data berat sebelah membuat hasil tidak adil","b"],["search","Cek ke buku, guru, atau sumber lain","g"]],
     notes:"AI kadang memberi jawaban yang salah tetapi terdengar sangat yakin. Ini disebut halusinasi. Data yang berat sebelah juga membuat hasil tidak adil. Karena itu jawaban AI selalu dicek ke buku, guru, atau sumber terpercaya."},
   {type:"split", id:"g2", dur:3, title:"Jaga data pribadi", head:"Jaga <span class=\"hl-b\">data pribadi</span>", illu:"shield",
@@ -122,12 +143,15 @@ const SLIDES = [
   // H. Penutup
   {type:"pulse", id:"pulse", dur:2, title:"Cek paham", head:"Sudah <span class=\"hl-g\">paham</span>?", notes:"Minta setiap kelompok memilih Paham, Sedikit, atau Belum. Jika banyak yang memilih Belum, ulangi bagian yang paling sulit sebelum kuis juara."},
   {type:"ask", id:"ask", dur:3, title:"Kotak pertanyaan", head:"Kotak pertanyaan untuk <span class=\"hl-b\">Mas Ilyun</span>", notes:"Minta siswa mengetik pertanyaan. Pertanyaan masuk ke tab Tanya di remote dan belum tampil di layar. Pilih satu, tekan Tampilkan, jawab, lalu tekan Selesai."},
+  // H. Bagian 7
+  {type:"bab", id:"bab7", dur:1, title:"Bagian 7: Kuis juara dan penutup", bagian:{n:7, nama:"Kuis juara dan penutup", pendek:"Juara"}, icon:"star", awal:"Di bagian ini kita", belajar:"mengerjakan kuis juara lima soal, lalu mengisi umpan balik dan menutup dengan doa",
+    notes:"Bagian terakhir. Kita uji semua yang sudah dipelajari lewat kuis juara, lalu kita tutup dengan doa."},
   {type:"quiz", id:"kj1", dur:2, title:"Kuis juara 1", icon:"brain-circuit", label:"Kuis juara (1/5)", q:"AI belajar dari...", options:["Banyak contoh data","Tebakan acak","Kabel"], answer:0, why:"Jawabannya A!", seconds:20, teaches:["b3","b4"], notes:"AI belajar dari banyak contoh. Skor kuis juara menentukan peringkat akhir."},
   {type:"quiz", id:"kj2", dur:2, title:"Kuis juara 2", icon:"apple", label:"Kuis juara (2/5)", q:"AI dilatih hanya dengan foto apel merah. Saat melihat apel hijau, AI...", options:["Pasti benar","Bisa salah karena contohnya kurang beragam","Langsung rusak"], answer:1, why:"Jawabannya B!", seconds:30, teaches:["b8","g1"], notes:"Ingatkan contoh apel merah dan apel hijau."},
   {type:"quiz", id:"kj3", dur:2, title:"Kuis juara 3", icon:"repeat", label:"Kuis juara (3/5)", q:"Blok forever di Scratch artinya...", options:["Dijalankan sekali","Diulang terus menerus","Dihapus"], answer:1, why:"Jawabannya B!", seconds:20, teaches:["c4b","f2"], notes:"Forever berarti mengulang tanpa henti. Itu contoh pengulangan."},
   {type:"quiz", id:"kj4", dur:2, title:"Kuis juara 4", icon:"lock", label:"Kuis juara (4/5)", q:"Teman minta kata sandimu lewat chat. Kamu...", options:["Kirim saja","Kirim separuh","Tolak, dan beri tahu orang dewasa"], answer:2, why:"Jawabannya C!", seconds:20, teaches:["g2","g3"], notes:"Kata sandi adalah rahasia. Tolak dan beri tahu orang dewasa."},
   {type:"quiz", id:"kj5", dur:2, title:"Kuis juara 5", icon:"search", label:"Kuis juara (5/5)", q:"Jawaban AI terdengar meyakinkan. Sebaiknya kita...", options:["Langsung percaya","Cek dulu kebenarannya","Salin tanpa dibaca"], answer:1, why:"Jawabannya B!", seconds:20, teaches:["g1","g4"], notes:"Soal terakhir. Setelah ini kita lihat juara."},
-  {type:"winner", id:"winner", dur:3, title:"Juara", notes:"Umumkan juara dengan sopan dan beri tepuk tangan. Ingatkan bahwa semua sudah menang karena berani belajar. Konfeti dan tepuk tangan tampil singkat."},
+  {type:"winner", id:"winner", dur:2, title:"Juara", notes:"Umumkan juara dengan sopan dan beri tepuk tangan. Ingatkan bahwa semua sudah menang karena berani belajar. Konfeti dan tepuk tangan tampil singkat."},
   {type:"feedback", id:"fb", dur:3, title:"Umpan balik", head:"Bagaimana <span class=\"hl-g\">kegiatan</span> hari ini?", notes:"Minta setiap kelompok memberi bintang 1 sampai 5 dan satu kalimat saran lewat layar. Umpan balik tersimpan tanpa nama lengkap dan dipakai untuk memperbaiki pelatihan."},
   {type:"end", id:"end", dur:2, title:"Penutup", notes:"Ucapkan terima kasih dan Jazakumullah khairan. Bacakan doa penutup. Tunjukkan QR ke situs ngiliyun.my.id bagi yang ingin belajar lagi, dan sebut sumber belajar: Scratch dan Teachable Machine."}
 ];

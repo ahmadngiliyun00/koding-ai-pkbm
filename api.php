@@ -663,6 +663,9 @@ switch ($action) {
         } else {
             $db['slide'] = ['type' => 'wait', 'sid' => $sid];
         }
+        // bagian (bab) sekarang: nomor 0 berarti Pembuka
+        $bg = (array) ($in['bagian'] ?? []);
+        $db['slide']['bagian'] = ['n' => max(0, min(20, (int) ($bg['n'] ?? 0))), 'nama' => clean($bg['nama'] ?? '', 40), 'total' => max(0, min(20, (int) ($bg['total'] ?? 0)))];
         $lastSlide = null;
         foreach (array_reverse($db['events']) as $e) {
             if ($e['e'] === 'slide') {
@@ -757,7 +760,7 @@ switch ($action) {
 
     case 'cmd':
         $cmd = $in['cmd'] ?? '';
-        if (in_array($cmd, COMMANDS, true)) {
+        if (in_array($cmd, COMMANDS, true) || preg_match('/^goto:\d{1,3}$/', $cmd)) {
             if ($cmd === 'lock') {
                 $db['locked'] = !$db['locked'];
             } elseif ($cmd === 'pulse') {
@@ -796,6 +799,8 @@ switch ($action) {
             'i' => max(0, (int) ($in['i'] ?? 0)), 'n' => max(0, (int) ($in['n'] ?? 0)),
             'title' => clean($in['title'] ?? '', 80), 'type' => clean($in['type'] ?? '', 12),
             'notes' => clean($in['notes'] ?? '', 900), 't' => time(),
+            'bagian' => ['n' => max(0, min(20, (int) (((array) ($in['bagian'] ?? []))['n'] ?? 0))), 'nama' => clean(((array) ($in['bagian'] ?? []))['nama'] ?? '', 40), 'total' => max(0, min(20, (int) (((array) ($in['bagian'] ?? []))['total'] ?? 0)))],
+            'bagianList' => array_map(fn($b) => ['i' => max(0, (int) ($b['i'] ?? 0)), 'n' => max(0, min(20, (int) ($b['n'] ?? 0))), 'nama' => clean($b['nama'] ?? '', 40)], array_slice(array_values((array) ($in['bagianList'] ?? [])), 0, 12)),
         ];
         break;
 

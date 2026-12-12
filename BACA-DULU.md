@@ -11,6 +11,15 @@
 
 ---
 
+## v1.2.1: agenda dan pembatas bagian
+- **Daftar bagian akhir (7):** 1 Kecerdasan Artifisial (08.08, 36 menit), 2 Koding (08.44, 46 menit), 3 Jeda (09.30, 10 menit), 4 Misi 1 Teachable Machine (09.40, 34 menit), 5 Misi 2 Scratch (10.14, 39 menit), 6 AI dan keselamatan (10.53, 19 menit), 7 Kuis juara dan penutup (11.12, 18 menit). Pembuka (judul sampai agenda) tidak punya slide bab.
+- **Slide baru:** 1 slide Agenda (setelah Aturan main, daftar dan jam dihitung dari data slide) dan 7 slide pembatas bab (`type: "bab"`, satu sebelum tiap bagian). Total sekarang 66 slide, tetap 210 menit: tiap slide bab 1 menit dan agenda 1 menit diambil dari slide terdekat (Gabung, Jurus 1, Demo kode, Jeda, Misi 1, Misi 2 tahap 4, AI bisa salah, Juara). Ritme kuis tidak berubah.
+- **Di deck:** chip nama bagian di header (misalnya "Bagian 2: Koding"), batang kemajuan terbagi menurut bagian (bagian sekarang biru, yang lewat hijau). Slide bab punya stepper (centang untuk yang lewat).
+- **Di HP peserta:** nama bagian kecil di bawah nama, dan banner 3 detik "Sekarang: Koding" saat bagian berganti.
+- **Di remote:** bagian sekarang di kartu slide dan daftar "Lompat ke bagian" di tab Kontrol. Ketuk sekali untuk bersiap (tombol berubah jadi "Ketuk lagi: ..."), ketuk kedua untuk pindah. Bila tidak diketuk lagi dalam 4 detik, dibatalkan.
+- **Mengubah bagian:** edit slide `bab` di `tools/build/slides_v12.js` (nama, `belajar`, ikon, catatan), lalu bangun ulang (lihat `tools/build/README.md`). Jam dan durasi di agenda ikut otomatis.
+- **Melihat slide bab:** `laporan-visual/bab-agenda.jpg` dan `laporan-visual/index.html` (bagian v1.2.1).
+
 Versi 1.2 sudah terdeploy dan teruji. Satu halaman ini ringkasannya.
 
 ## Alamat uji
@@ -20,7 +29,7 @@ Versi 1.2 sudah terdeploy dan teruji. Satu halaman ini ringkasannya.
 - Kunci host tidak diubah dan tidak ditulis di sini.
 
 ## Yang selesai
-Semua P0 dan P1, serta sebagian P2: ganti nama ke Mas Ilyun, header menempel tanpa letterbox (diuji 5 ukuran termasuk 1440x900 dan 1512x982), tombol layar penuh, konfeti pustaka canvas-confetti dan tepuk tangan 5 sampai 7 detik, word cloud, 58 slide dengan ritme kuis (14 kuis, maksimal 2 berurutan, total 210 menit), materi koding dan demo kode langsung, wudhu diperjelas, timer server, halaman misi di peserta (3 opsi Teachable Machine, Scratch 5 tahap dengan ikon bendera), jeda 10 menit, latar bergerak, reaksi berlabel, input manual jawaban, arsip data, ekspor, analisis, panduan.
+Semua P0 dan P1, serta sebagian P2: ganti nama ke Mas Ilyun, header menempel tanpa letterbox (diuji 5 ukuran termasuk 1440x900 dan 1512x982), tombol layar penuh, konfeti pustaka canvas-confetti dan tepuk tangan 5 sampai 7 detik, word cloud, 66 slide (termasuk agenda dan 7 slide bab) dengan ritme kuis (14 kuis, maksimal 2 berurutan, total 210 menit), materi koding dan demo kode langsung, wudhu diperjelas, timer server, halaman misi di peserta (3 opsi Teachable Machine, Scratch 5 tahap dengan ikon bendera), jeda 10 menit, latar bergerak, reaksi berlabel, input manual jawaban, arsip data, ekspor, analisis, panduan.
 P2 yang ikut: tepuk tangan bersama, bonus 10 poin kembali tepat waktu, daftar penyebut kata (di remote).
 Dipotong: tombol Gabungkan kata manual, mode Tanpa gawai (diganti input manual jawaban).
 

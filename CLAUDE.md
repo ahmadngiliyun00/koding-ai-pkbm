@@ -11,6 +11,7 @@ Alamat produksi: `https://save.ngiliyun.my.id/koding/`. Semua tautan relatif sup
 - `api.php`: satu file PHP, tanpa database, status disimpan di `data.php` (dengan penjaga `exit` dan `flock`), kunci host di `config.php`.
 - Tanpa framework dan tanpa build step. Hanya HTML, CSS, JavaScript murni, dan PHP 8.1+. Ikon Lucide dan ilustrasi SVG ditanam langsung (sprite `<symbol>` di tiap berkas).
 - v1.2: konfeti memakai pustaka `canvas-confetti` (ISC) di `vendor/` (tanpa CDN). Suara dibuat dengan Web Audio. Arsip data sesi di `db.json.php` (baris pertama `<?php exit; ?>`, tanpa IP dan user agent). Paket foto latihan Misi 1 ada di `misi-assets/`. Skrip `deploy.sh`, `rollback.sh`, `tools/ritme-lint.mjs`, `tools/smoke-prod.sh`, `analysis/analyze.py`. Lihat `KEPUTUSAN.md` dan `PANDUAN-PEMATERI.md`.
+- v1.2.1: konfeti diatur di satu berkas `vendor/konfeti-preset.js` (`KONFETI_ATUR`, `KONFETI_JADWAL`, `KONFETI_WARNA`, tiga preset `besar`, `sedang`, `kecil`, dipakai deck dan peserta). Slide `agenda` dan `bab` (properti `bagian`) membagi acara menjadi 7 bagian; `slide` dan `cur` membawa `bagian`, perintah `goto:N` dan `konf-kecil`, `konf-sedang`, `konf-besar` ditambahkan ke `cmd`. Total 66 slide, 210 menit.
 - Deck: kanvas diskalakan mengikuti jendela (header dan latar selalu penuh, tanpa letterbox), tombol layar penuh (F), bilah kontrol host di bawah yang menghilang setelah 3 detik.
 
 ## Kontrak API (boleh diperluas, jangan dihapus atau diubah artinya)

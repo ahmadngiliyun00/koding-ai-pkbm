@@ -6,6 +6,10 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-c
 header .who{display:flex;align-items:center;gap:10px;min-width:0}
 header .nm{display:flex;flex-direction:column;min-width:0;line-height:1.2}
 header .nm b{font-weight:700;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .nm small.bgn{color:var(--blue);font-weight:700}
+#bgban{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 64px);z-index:60;background:var(--navy);color:#fff;border-radius:16px;padding:12px 16px;font:700 18px var(--body);text-align:center;box-shadow:0 6px 20px rgba(11,27,58,.25);opacity:0;transform:translateY(-12px);transition:opacity .3s,transform .3s;pointer-events:none}
+#bgban.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#bgban{transition:none}}
 header .nm small{color:var(--dim);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #score{font:800 22px var(--head);color:var(--navy);display:flex;gap:6px;align-items:center}
 #score .ic{color:var(--orange-t)}
@@ -116,7 +120,7 @@ label.f{font-weight:700;font-size:16px;color:var(--dim);text-align:left;display:
 """
 
 INDEX_BODY = """
-<header><div class="who"><span class="logo">N</span><div class="nm"><b id="who">Mas Ilyun | Informatika UIM</b><small id="sub">Ikut kuis bersama kami</small></div></div><span id="score"></span><button class="sndb" id="snd" aria-label="Suara" title="Suara">{{i:volume-x}}</button></header>
+<header><div class="who"><span class="logo">N</span><div class="nm"><b id="who">Mas Ilyun | Informatika UIM</b><small id="sub">Ikut kuis bersama kami</small><small id="bgn" class="bgn"></small></div></div><span id="score"></span><button class="sndb" id="snd" aria-label="Suara" title="Suara">{{i:volume-x}}</button></header>
 <div id="banner" role="status"></div>
 <main id="app"></main>
 <div class="status" id="status"></div>
@@ -533,7 +537,21 @@ function showMsg(m){
   clearTimeout(msgTimer);
   msgTimer = setTimeout(()=>b.classList.remove("on"), Math.max(1, m.left) * 1000);
 }
+let prevBagian = null, bgTimer = null;
+function bagianUI(s){
+  const bg = s.slide && s.slide.bagian;
+  if(!bg) return;
+  $("bgn").textContent = bg.n===0 ? "Pembuka" : "Bagian " + bg.n + " dari " + bg.total + ": " + bg.nama;
+  if(prevBagian!==null && prevBagian!==bg.n){
+    let b = document.getElementById("bgban");
+    if(!b){ b = document.createElement("div"); b.id = "bgban"; b.setAttribute("role", "status"); document.body.append(b); }
+    b.textContent = "Sekarang: " + (bg.n===0 ? "Pembuka" : bg.nama);
+    b.classList.add("on"); clearTimeout(bgTimer); bgTimer = setTimeout(()=>b.classList.remove("on"), 3000);
+  }
+  prevBagian = bg.n;
+}
 function render(s){
+  bagianUI(s);
   const who = s.name;
   $("who").textContent = who;
   const gp = (s.group && s.mode!=="laptop") ? "Kel " + s.group + " | " : "";

@@ -83,7 +83,7 @@ REMOTE_BODY = """
   <div id="keymsg"></div>
 
   <section class="panel on" id="p-ctl">
-    <div class="card"><small id="stype">Slide</small><strong id="title">-</strong><div class="pb"><i id="pbar"></i></div><div id="notes">Menunggu deck terhubung. Buka deck.html di laptop dan masuk dengan kunci host.</div></div>
+    <div class="card"><small id="stype">Slide</small><small id="bgr" style="display:block;color:var(--blue);font-weight:700"></small><strong id="title">-</strong><div class="pb"><i id="pbar"></i></div><div id="notes">Menunggu deck terhubung. Buka deck.html di laptop dan masuk dengan kunci host.</div></div>
     <div class="grid2">
       <button class="btn alt" data-hold data-cmd="reveal"><svg class="ring" viewBox="0 0 56 56"><circle cx="28" cy="28" r="25"/></svg>{{i:eye}}<span>Tahan: buka jawaban</span></button>
       <button class="btn alt" data-cmd="timer">{{i:timer}}<span>Timer mulai atau henti</span></button>
@@ -96,6 +96,7 @@ REMOTE_BODY = """
       <button class="btn alt" data-cfg="bg" id="b-bg">{{i:sparkles}}<span>Latar bergerak</span></button>
     </div>
     <div class="card" style="margin-top:10px"><small>Uji konfeti (hanya efek, tidak mengubah skor)</small><div class="row3"><button class="btn alt" data-cmd="konf-kecil"><span>Kecil</span></button><button class="btn alt" data-cmd="konf-sedang"><span>Sedang</span></button><button class="btn alt" data-cmd="konf-besar"><span>Besar</span></button></div></div>
+    <div class="card" id="bagcard"><small>Lompat ke bagian (ketuk dua kali)</small><div class="held" id="baglist" style="margin-top:8px"></div></div>
     <div class="msgrow" id="msgrow"><input id="msgtext" maxlength="80" placeholder="Pesan singkat (maks 80 huruf)"><button class="btn" id="msgsend">Kirim</button></div>
     <div class="card modecard"><div class="t"><b>Mode HP siswa</b><span id="modetxt">-</span></div><button class="btn" id="modebtn">-</button></div>
     <div class="card"><small>Alamat dan kode sesi</small><div style="display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap"><span class="codeb" id="code">----</span><button class="btn alt" id="copy" style="flex-direction:row;min-height:52px;padding:0 16px">{{i:copy}}<span>Salin tautan</span></button></div></div>
@@ -294,12 +295,34 @@ function drawQ(){
     d.append(p, m, a); return d;
   }));
 }
+let bagArm = null, bagTimer = null;
+function drawBagian(c){
+  const box = $("baglist"), sig = JSON.stringify(c.bagianList) + c.bagian.n;
+  if(!c.bagianList || box.dataset.sig===sig) return;
+  box.dataset.sig = sig;
+  box.replaceChildren(...c.bagianList.map(b=>{
+    const x = document.createElement("button"); x.className = "btn alt" + (b.n===c.bagian.n ? " on" : ""); x.dataset.goto = b.i; x.dataset.nm = b.nama;
+    x.textContent = b.n + ". " + b.nama; return x;
+  }));
+}
+document.addEventListener("click", e=>{
+  const b = e.target.closest("[data-goto]"); if(!b) return;
+  if(bagArm===b.dataset.goto){
+    clearTimeout(bagTimer); bagArm = null; b.textContent = b.dataset.old || b.textContent; buzz();
+    send({action:"cmd", cmd:"goto:" + b.dataset.goto}, ()=>toast("Pindah ke " + b.dataset.nm));
+  }else{
+    document.querySelectorAll("[data-goto]").forEach(x=>{ if(x.dataset.old){ x.textContent = x.dataset.old; delete x.dataset.old; } });
+    b.dataset.old = b.textContent; bagArm = b.dataset.goto; b.textContent = "Ketuk lagi: " + b.dataset.nm;
+    clearTimeout(bagTimer); bagTimer = setTimeout(()=>{ bagArm = null; if(b.dataset.old){ b.textContent = b.dataset.old; delete b.dataset.old; } }, 4000);
+  }
+}, true);
 function draw(s){
   sync = s;
   const c = s.cur;
   $("slideno").textContent = c ? (c.i+1) + " dari " + c.n : "-";
   $("title").textContent = c ? c.title : "-";
   $("stype").textContent = c ? ({hero:"Judul", intro:"Perkenalan", join:"Gabung", split:"Materi", cards:"Materi", quiz:"Kuis", poll:"Polling", word:"Kata", ask:"Kotak pertanyaan", pulse:"Cek paham", game:"Game robot", break:"Istirahat", mission:"Misi praktik", winner:"Juara", end:"Penutup", flow:"Materi", blocks:"Materi", timeline:"Materi", code:"Demo kode", feedback:"Umpan balik"})[c.type] || "Slide" : "Slide";
+  if(c && c.bagian){ $("bgr").textContent = c.bagian.n===0 ? "Pembuka" : "Bagian " + c.bagian.n + " dari " + c.bagian.total + ": " + c.bagian.nama; drawBagian(c); }
   $("pbar").style.width = c ? ((c.i+1)/Math.max(1,c.n)*100) + "%" : "0";
   if(c){ if($("notes").dataset.k!==c.title+c.notes){ $("notes").dataset.k = c.title+c.notes; $("notes").textContent = c.notes || "Tidak ada catatan."; $("notes").scrollTop = 0; } }
   $("pcount").textContent = s.players.length + (s.mode==="laptop" ? " kelompok" : " peserta");

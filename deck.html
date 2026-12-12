@@ -41,7 +41,11 @@ body{background:var(--bg);overflow:hidden;font-family:var(--body);color:var(--te
 #top .r{display:flex;align-items:center;gap:14px}
 #num{font:700 24px var(--head);color:var(--dim)}
 #num b{color:var(--text)}
-#prog{position:absolute;left:0;bottom:-2px;height:4px;width:0;background:var(--green);transition:width .5s}
+#prog{position:absolute;left:0;right:0;bottom:-2px;height:6px;display:flex;gap:3px}
+#prog i{display:block;position:relative;overflow:hidden;background:var(--line)}
+#prog i b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--green);transition:width .4s}
+#prog i.cur b{background:var(--blue)}
+#bgchip{max-width:360px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block}
 #top .badge{font-size:20px;padding:4px 14px}
 #lockb{display:none}
 .locked #lockb{display:inline-flex}
@@ -334,6 +338,38 @@ p b,.card b{color:var(--text);font-weight:700}
 #stage.nobg #bgl,#stage.paused #bgl{display:none}
 .bgmesh{position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(520px 380px at 0% 100%,rgba(21,128,61,.10),transparent 70%),radial-gradient(520px 380px at 100% 0%,rgba(29,78,216,.10),transparent 70%),radial-gradient(420px 320px at 100% 100%,rgba(249,115,22,.09),transparent 70%)}
 @media (prefers-reduced-motion:reduce){#bgl i{animation:none!important;opacity:var(--o)}}
+
+/* agenda dan pembatas bab */
+.t-agenda{gap:6px}.t-agenda h2{font-size:48px}
+.agl{list-style:none;display:flex;flex-direction:column;gap:5px;width:880px;text-align:left}
+.agl li{display:flex;align-items:center;gap:16px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:2px 18px;min-height:50px;font:700 27px var(--head)}
+.agn{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 22px var(--head);flex:none}
+.agi{width:34px;height:34px;color:var(--blue);flex:none}.agi svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.agt{flex:1}
+.agm{font:700 26px var(--body);color:var(--dim)}
+.agd{font:600 24px var(--body);color:var(--dim);width:150px;text-align:right}
+.t-bab{gap:16px}
+.babmain{display:flex;align-items:center;gap:22px}
+.babico{width:96px;height:96px;border-radius:26px;background:var(--surface);border:3px solid var(--navy);color:var(--blue);display:grid;place-items:center;flex:none}
+.babico svg{width:60px;height:60px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.t-bab h2{font-size:58px}
+.babtop{font-size:28px;padding:6px 22px}
+.babp{font:500 30px/1.3 var(--body);max-width:1000px}
+.babdur{font-size:26px;padding:6px 20px}
+.stp{list-style:none;display:flex;gap:0;margin-top:14px}
+.stp li{display:flex;flex-direction:column;align-items:center;gap:6px;width:136px;position:relative;font:700 22px var(--body);color:var(--dim)}
+.stp li::before{content:"";position:absolute;top:21px;right:50%;width:100%;height:4px;background:var(--line)}
+.stp li:first-child::before{display:none}
+.stp li.done::before,.stp li.cur::before{background:var(--green)}
+.sc{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--dim);font:800 24px var(--head);position:relative;z-index:1}
+.sc svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.stp li.done .sc{background:var(--green);color:#fff}
+.stp li.cur .sc{background:var(--blue);color:#fff;box-shadow:0 0 0 5px #DCE6FF}
+.stp li.cur{color:var(--text)}
+.slide.on.t-bab .babmain,.slide.on.t-bab .babp,.slide.on.t-bab .stp,.slide.on.t-bab .babtop,.slide.on.t-bab .babdur{animation:babin .5s ease-out both}
+.slide.on.t-bab .babp{animation-delay:.1s}.slide.on.t-bab .babdur{animation-delay:.15s}.slide.on.t-bab .stp{animation-delay:.2s}
+@keyframes babin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on.t-bab *{animation:none!important}#prog i b{transition:none}}
 </style>
 </head>
 <body>
@@ -356,6 +392,7 @@ p b,.card b{color:var(--text);font-weight:700}
 <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol>
 <symbol id="i-smile" viewBox="0 0 24 24"><path d="M15 10V9" /> <path d="M16.472 15a6 6 0 0 1-8.943 0" /> <path d="M9 10V9" /> <circle cx="12" cy="12" r="10" /></symbol>
 <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol>
+<symbol id="i-brain-circuit" viewBox="0 0 24 24"><path d="M12 13h4" /> <path d="M12 18h6a2 2 0 0 1 2 2v1" /> <path d="M12 8h8" /> <path d="M12 9a4.17 4.17 0 0 1-3 4" /> <path d="M16 8V5a2 2 0 0 1 2-2" /> <path d="M6 18a4 4 0 0 1-2-7.465" /> <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /> <path d="M6.294 6.294A3 3 0 1 1 12 5v13a4 4 0 1 1-7.967-.518" /> <circle cx="16" cy="13" r=".5" fill="currentColor" /> <circle cx="18" cy="3" r=".5" fill="currentColor" /> <circle cx="20" cy="21" r=".5" fill="currentColor" /> <circle cx="20" cy="8" r=".5" fill="currentColor" /></symbol>
 <symbol id="i-bar-chart-3" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol>
 <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /> <path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" /> <path d="M18 18a4 4 0 0 0 2-7.465" /> <path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" /> <path d="M6 18a4 4 0 0 1-2-7.465" /> <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /></symbol>
 <symbol id="i-circle-play" viewBox="0 0 24 24"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></symbol>
@@ -386,6 +423,7 @@ p b,.card b{color:var(--text);font-weight:700}
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol>
 <symbol id="i-apple" viewBox="0 0 24 24"><path d="M12 6.528V3a1 1 0 0 1 1-1" /> <path d="M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21" /></symbol>
 <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6" /> <path d="m8 6-6 6 6 6" /></symbol>
 <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /></symbol>
 <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M12 19h8" /> <path d="m4 17 6-6-6-6" /></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol>
@@ -397,7 +435,6 @@ p b,.card b{color:var(--text);font-weight:700}
 <symbol id="i-blocks" viewBox="0 0 24 24"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2" /> <rect x="14" y="2" width="8" height="8" rx="1" /></symbol>
 <symbol id="i-list-ordered" viewBox="0 0 24 24"><path d="M11 5h10" /> <path d="M11 12h10" /> <path d="M11 19h10" /> <path d="M4 4h1v5" /> <path d="M4 9h2" /> <path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02" /></symbol>
 <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol>
-<symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6" /> <path d="m8 6-6 6 6 6" /></symbol>
 <symbol id="i-git-branch" viewBox="0 0 24 24"><path d="M15 6a9 9 0 0 0-9 9V3" /> <circle cx="18" cy="6" r="3" /> <circle cx="6" cy="18" r="3" /></symbol>
 <symbol id="i-images" viewBox="0 0 24 24"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" /> <path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" /> <circle cx="13" cy="7" r="1" fill="currentColor" /> <rect x="8" y="2" width="14" height="14" rx="2" /></symbol>
 <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /></symbol>
@@ -413,7 +450,7 @@ p b,.card b{color:var(--text);font-weight:700}
 <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M4.929 4.929 19.07 19.071" /></symbol>
 <symbol id="i-hand-helping" viewBox="0 0 24 24"><path d="M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14" /> <path d="m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" /> <path d="m2 13 6 6" /></symbol>
 <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
-<symbol id="i-brain-circuit" viewBox="0 0 24 24"><path d="M12 13h4" /> <path d="M12 18h6a2 2 0 0 1 2 2v1" /> <path d="M12 8h8" /> <path d="M12 9a4.17 4.17 0 0 1-3 4" /> <path d="M16 8V5a2 2 0 0 1 2-2" /> <path d="M6 18a4 4 0 0 1-2-7.465" /> <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /> <path d="M6.294 6.294A3 3 0 1 1 12 5v13a4 4 0 1 1-7.967-.518" /> <circle cx="16" cy="13" r=".5" fill="currentColor" /> <circle cx="18" cy="3" r=".5" fill="currentColor" /> <circle cx="20" cy="21" r=".5" fill="currentColor" /> <circle cx="20" cy="8" r=".5" fill="currentColor" /></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
 <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol>
 <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
@@ -434,7 +471,6 @@ p b,.card b{color:var(--text);font-weight:700}
 <symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol>
 <symbol id="i-monitor-play" viewBox="0 0 24 24"><path d="M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z" /> <path d="M12 17v4" /> <path d="M8 21h8" /> <rect x="2" y="3" width="20" height="14" rx="2" /></symbol>
 <symbol id="i-stars" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol>
-<symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></symbol>
 <symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z" /> <path d="m16.5 14.5 5-5" /> <path d="m16.5 9.5 5 5" /></symbol>
 <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></symbol>
 <symbol id="i-hand-metal" viewBox="0 0 24 24"><path d="M18 12.5V10a2 2 0 0 0-2-2 2 2 0 0 0-2 2v1.4" /> <path d="M14 11V9a2 2 0 1 0-4 0v2" /> <path d="M10 10.5V5a2 2 0 1 0-4 0v9" /> <path d="m7 15-1.76-1.76a2 2 0 0 0-2.83 2.82l3.6 3.6C7.5 21.14 9.2 22 12 22h2a8 8 0 0 0 8-8V7a2 2 0 1 0-4 0v5" /></symbol>
@@ -448,7 +484,7 @@ p b,.card b{color:var(--text);font-weight:700}
 <div id="stage" class="bgfx">
 <div class="bgmesh"></div><div id="bgl"></div>
 <div id="top"><div class="l"><span class="logo">N</span><span>Mas Ilyun | Informatika UIM</span><span class="badge o" id="lbl">LATIHAN</span></div>
-<div class="r"><span class="badge off" id="lockb"><i class="dot"></i>Jawaban dikunci</span><span id="num"></span><span class="badge"><i class="dot"></i><span id="score">0 peserta bergabung</span></span></div><div id="prog"></div></div>
+<div class="r"><span class="badge b" id="bgchip"></span><span class="badge off" id="lockb"><i class="dot"></i>Jawaban dikunci</span><span id="num"></span><span class="badge"><i class="dot"></i><span id="score">0 peserta bergabung</span></span></div><div id="prog"></div></div>
 <div id="rxl"></div>
 <div id="qover"><span class="badge b"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg>Pertanyaan untuk Mas Ilyun</span><div id="qtext"></div><div id="qmeta"></div></div>
 <div id="pbox"><h4>Cek paham: sudah paham?</h4>
@@ -2879,10 +2915,16 @@ const SLIDES = [
   // A. Pembuka
   {type:"hero", id:"hero", dur:1, title:"Judul", notes:"Assalamu'alaikum warahmatullahi wabarakatuh. Selamat datang di Pelatihan Koding dan Kecerdasan Artifisial. Hari ini kita belajar sambil bermain, jadi siapkan semangat dan kerja sama kelompok. Mari mulai dengan bismillah."},
   {type:"intro", id:"intro", dur:2, title:"Perkenalan", notes:"Perkenalkan, nama saya Ahmad Ngiliyun, panggil saja Mas Ilyun. Saya dosen Informatika di Universitas Insan Mahardika. Pekerjaan saya membuat aplikasi dan AI. Hari ini kita melakukan tiga hal: belajar AI, belajar koding, lalu praktik membuat sendiri. Ceritakan satu pengalaman singkat pertama kali berhasil membuat program."},
-  {type:"join", id:"join", dur:3, title:"Gabung", notes:"Pastikan semua kelompok sudah masuk. Mode HP aktif: tunjukkan QR dan minta siswa mengetik nama panggilan lalu memilih kelompok. Mode HP nonaktif: bacakan alamat dan kode, lalu minta satu laptop per kelompok membukanya. Tunggu sampai jumlah peserta sesuai."},
+  {type:"join", id:"join", dur:2, title:"Gabung", notes:"Pastikan semua kelompok sudah masuk. Mode HP aktif: tunjukkan QR dan minta siswa mengetik nama panggilan lalu memilih kelompok. Mode HP nonaktif: bacakan alamat dan kode, lalu minta satu laptop per kelompok membukanya. Tunggu sampai jumlah peserta sesuai."},
   {type:"split", id:"aturan", dur:2, title:"Aturan main", head:"Aturan <span class=\"hl-g\">main</span> kita", extra:"abc",
     points:[["laptop","Jawab lewat perangkat kelompokmu","g"],["users","Kerja sama, satu laptop tiga teman bergantian","b"],["smile","Salah itu tidak apa-apa","o"],["shield-check","Saling menghargai, tidak menulis kata kasar","g"]],
     notes:"Jelaskan empat aturan singkat. Tekankan bahwa salah itu bagian dari belajar dan jawaban harus jujur. Tunjukkan lencana A hijau, B oranye, dan C biru supaya semua tahu pilihan jawabannya."},
+  {type:"agenda", id:"agenda", dur:1, title:"Agenda hari ini", head:"Agenda <span class=\"hl-g\">hari ini</span>",
+    notes:"Hari ini kita punya beberapa bagian. Kita mulai dari yang pertama."},
+  // B. Bagian 1
+  {type:"bab", id:"bab1", dur:1, title:"Bagian 1: Kecerdasan Artifisial", bagian:{n:1, nama:"Kecerdasan Artifisial", pendek:"KA"}, icon:"brain-circuit", belajar:"apa itu kecerdasan artifisial, bagaimana mesin belajar dari data, dan kenapa AI bisa salah",
+    notes:"Kita mulai dari bagian pertama. Pertama kita kenalan dengan kecerdasan artifisial, atau AI, yang sudah ada di sekitar kita."},
+
   {type:"poll", id:"po1", dur:2, title:"Polling pembuka", icon:"bar-chart-3", q:"Siapa yang pernah memakai AI, misalnya asisten suara atau filter kamera?", options:["Sering","Pernah sekali","Belum pernah"],
     notes:"Polling tanpa jawaban benar. Lihat bar hasilnya dan komentari singkat. Banyak yang belum sadar bahwa filter kamera dan asisten suara adalah AI."},
   {type:"word", id:"w1", dur:2, title:"Satu kata tentang AI", prompt:"Satu kata tentang AI", head:"Satu kata tentang <span class=\"hl-b\">AI</span>",
@@ -2894,7 +2936,7 @@ const SLIDES = [
   {type:"cards", id:"b2", dur:3, title:"KA di sekitarmu", head:"KA di <span class=\"hl-g\">sekitarmu</span>", grid:3,
     items:[["circle-play","Rekomendasi video","Video cocok seleramu","g"],["languages","Terjemahan","Ubah bahasa cepat","b"],["scan-face","Pengenal wajah","Kamera tahu wajah","o"],["mic","Asisten suara","Menjawab perintah","g"],["camera","Filter kamera","Menempel wajah lucu","b"],["smartphone","Kunci wajah HP","Buka HP dengan wajah","o"]],
     notes:"Ada enam contoh AI di sekitar kita. Tanya satu per satu: mana yang sudah pernah dipakai? Tekankan bahwa semuanya belajar dari banyak contoh, bukan diberi aturan satu per satu."},
-  {type:"cards", id:"b3", dur:3, title:"Bagaimana mesin belajar", head:"Bagaimana mesin <span class=\"hl-g\">belajar</span>?", lead:"Seperti santri menghafal contoh soal, lalu mengerjakan soal baru.", arrows:true, illu:"apples",
+  {type:"cards", id:"b3", dur:2, title:"Bagaimana mesin belajar", head:"Bagaimana mesin <span class=\"hl-g\">belajar</span>?", lead:"Seperti santri menghafal contoh soal, lalu mengerjakan soal baru.", arrows:true, illu:"apples",
     items:[["layers","1. Contoh","Banyak foto apel dan jeruk","b"],["search","2. Pola","Apel bulat dan bertangkai","g"],["target","3. Tebakan","Gambar baru: apel atau jeruk?","o"]],
     notes:"Mesin belajar dalam tiga langkah. Contoh: ia melihat banyak foto apel dan jeruk, masing-masing sudah diberi nama. Pola: ia mencari ciri yang membedakan. Tebakan: diberi gambar baru, ia menebak. Semakin banyak dan beragam contohnya, semakin baik tebakannya."},
   {type:"split", id:"b4", dur:3, title:"Data adalah bahan belajar", head:"Data adalah <span class=\"hl-b\">bahan belajar</span>", illu:"book",
@@ -2917,6 +2959,9 @@ const SLIDES = [
     points:[["apple","Dilatih hanya dengan foto apel merah","g"],["eye","Melihat apel hijau, lalu bingung","o"],["lightbulb","Contoh kurang beragam membuat AI keliru","b"]],
     notes:"Bayangkan AI hanya dilatih dengan foto apel merah. Saat melihat apel hijau, ia bisa menyangka itu bukan apel. Pesannya: contoh yang kurang beragam membuat AI keliru. Karena itu kita harus selalu memeriksa jawaban AI."},
   // C. Koding
+  // C. Bagian 2
+  {type:"bab", id:"bab2", dur:1, title:"Bagian 2: Koding", bagian:{n:2, nama:"Koding", pendek:"Koding"}, icon:"code", belajar:"apa itu kode, algoritma, dan tiga jurus koding: urutan, perulangan, dan percabangan",
+    notes:"Tadi kita sudah kenal AI. Sekarang kita pindah ke koding. Ingat, AI itu dibuat dengan kode."},
   {type:"cards", id:"c1", dur:3, title:"Apa itu kode", head:"Apa itu <span class=\"hl-g\">kode</span>?", lead:"Komputer hanya <b>mengikuti instruksi</b>. Instruksi itu ditulis dengan <b>bahasa pemrograman</b>.",
     items:[["puzzle","Scratch","Menyusun blok","g","kata \"Halo\"\n(blok ungu)"],["terminal","Python","Mudah dibaca","b","print(\"Halo\")"],["globe","JavaScript","Untuk halaman web","o","alert(\"Halo\")"]],
     notes:"Komputer tidak bisa menebak maksud kita. Ia hanya mengikuti instruksi yang ditulis rapi. Bahasa pemrograman adalah cara menulis instruksi itu. Hari ini kita pakai Scratch karena menyusun blok seperti bermain Lego. Python dan JavaScript tampil sebagai contoh bahwa ketiganya mengatakan hal yang sama dengan tulisan berbeda."},
@@ -2947,7 +2992,7 @@ const SLIDES = [
   {type:"split", id:"c5b", dur:2, title:"Dua pilihan", head:"Dua pilihan: <span class=\"hl-b\">JIKA</span> dan <span class=\"hl-b\">JIKA TIDAK</span>", compare:true,
     cols:[["Syarat benar","Jalankan pilihan pertama","JIKA nilai >= 70\nMAKA lulus","g"],["Syarat salah","Jalankan pilihan kedua","JIKA TIDAK\nMAKA belajar lagi","o"]],
     notes:"Percabangan bisa punya dua pilihan. Jika syarat benar, jalankan yang pertama. Jika tidak, jalankan yang kedua. Contoh nilai, contoh cuaca, contoh jam. Minta satu kelompok menyebut contoh lain."},
-  {type:"code", id:"c6", dur:5, title:"Demo kode langsung", head:"Coba ubah <span class=\"hl-g\">kodenya</span>",
+  {type:"code", id:"c6", dur:4, title:"Demo kode langsung", head:"Coba ubah <span class=\"hl-g\">kodenya</span>",
     presets:[
       ["Halo dunia", "<h1>Halo, dunia!</h1>\n<p>Ini halaman pertamaku.</p>"],
       ["Ganti warna", "<h1 style=\"color:green\">Halo, Cirebon!</h1>\n<p style=\"color:blue\">Ganti kata green atau blue dengan red, orange, atau purple.</p>"],
@@ -2959,16 +3004,25 @@ const SLIDES = [
   {type:"game", id:"game", dur:4, title:"Game robot", head:"Bantu <span class=\"hl-g\">Robot</span> mengambil <span class=\"hl-o\">Buku</span>",
     notes:"Susun perintah arah lalu jalankan. Gunakan tab Game robot di remote atau tombol di layar. Ada tiga level. Ajak kelompok berdiskusi sebelum menekan perintah. Kalau robot menabrak, tanya kenapa dan perbaiki urutannya."},
   // D. Jeda
-  {type:"break", id:"jeda", dur:10, title:"Istirahat", seconds:600, tid:"t-jeda", notes:"Istirahat sepuluh menit. Ajak membaca doa, minum, ke kamar kecil. Minta ustadz atau pendamping membantu mengumpulkan siswa. Tekan Timer di remote untuk memulai hitung mundur, dan lihat jumlah yang sudah kembali di tab Peserta."},
+  // D. Bagian 3
+  {type:"bab", id:"bab3", dur:1, title:"Bagian 3: Jeda", bagian:{n:3, nama:"Jeda", pendek:"Jeda"}, icon:"clock", awal:"Di bagian ini kita", belajar:"istirahat sebentar, minum, ke kamar kecil, dan berdoa sebelum lanjut praktik",
+    notes:"Otak juga butuh istirahat. Kita jeda sebentar, minum dan ke kamar kecil, lalu kembali tepat waktu untuk praktik."},
+  {type:"break", id:"jeda", dur:9, title:"Istirahat", seconds:600, tid:"t-jeda", notes:"Istirahat sepuluh menit. Ajak membaca doa, minum, ke kamar kecil. Minta ustadz atau pendamping membantu mengumpulkan siswa. Tekan Timer di remote untuk memulai hitung mundur, dan lihat jumlah yang sudah kembali di tab Peserta."},
   // E. Misi 1
+  // E. Bagian 4
+  {type:"bab", id:"bab4", dur:1, title:"Bagian 4: Misi 1 Teachable Machine", bagian:{n:4, nama:"Misi 1 Teachable Machine", pendek:"Misi 1"}, icon:"bot", awal:"Di bagian ini kita", belajar:"praktik melatih model AI sendiri dengan Teachable Machine",
+    notes:"Sekarang saatnya praktik. Di misi pertama, kalian melatih AI sendiri. Siapkan laptop kelompok."},
   {type:"cards", id:"e1", dur:4, title:"Cara kerja Teachable Machine", head:"Melatih AI itu <span class=\"hl-g\">tiga langkah</span>", arrows:true, lead:"Teachable Machine membuat kamu bisa melatih AI tanpa menulis kode.",
     items:[["images","1. Kumpulkan data","Contoh gambar tiap kelas","b"],["dumbbell","2. Latih","Klik Train Model","g"],["target","3. Uji","Coba gambar baru","o"]],
     notes:"Sebelum praktik, jelaskan tiga langkah. Kumpulkan contoh gambar tiap kelas, latih modelnya, lalu uji dengan gambar baru. Model berjalan di peramban, jadi contoh tetap di perangkat kecuali sengaja disimpan. Pilih salah satu dari tiga opsi sesuai perangkat kelompok."},
-  {type:"mission", id:"e2", dur:25, title:"Misi 1: Teachable Machine", head:"Misi 1: Latih AI buatan <span class=\"hl-b\">kelompokmu</span>", mid:"tm", stage:0, tid:"m-tm", seconds:1500,
+  {type:"mission", id:"e2", dur:24, title:"Misi 1: Teachable Machine", head:"Misi 1: Latih AI buatan <span class=\"hl-b\">kelompokmu</span>", mid:"tm", stage:0, tid:"m-tm", seconds:1500,
     notes:"Bagikan tugas dalam kelompok: satu mengoperasikan, satu merekam atau memilih gambar, satu mencatat. Kelompok yang punya webcam pilih Opsi A. Yang tidak punya webcam pilih Opsi B (foto bentuk) atau Opsi C (tanpa perangkat). Foto tangan saja, jangan wajah. Bila kamera ditolak, klik ikon gembok di bilah alamat dan izinkan kamera. Bila internet lambat, pindah ke Opsi C. Mulai hitung mundur dari remote."},
   {type:"word", id:"e3", dur:3, title:"Kapan AI salah tebak", prompt:"Kenapa AI-mu salah tebak?", head:"Kenapa AI bisa <span class=\"hl-o\">salah</span>?", notes:"Minta satu atau dua kata dari tiap kelompok. Hubungkan dengan contoh apel dan data: contoh kurang, cahaya gelap, latar berbeda, posisi berbeda."},
   {type:"poll", id:"po3", dur:2, title:"Refleksi", icon:"message-square", q:"AI kelompokmu paling sering salah karena...", options:["Contoh kurang banyak","Cahaya atau latar berbeda","Posisi atau ukuran berbeda"], notes:"Lihat penyebab yang paling banyak dipilih dan kaitkan dengan materi Data adalah bahan belajar."},
   // F. Misi 2
+  // F. Bagian 5
+  {type:"bab", id:"bab5", dur:1, title:"Bagian 5: Misi 2 Scratch", bagian:{n:5, nama:"Misi 2 Scratch", pendek:"Misi 2"}, icon:"puzzle", awal:"Di bagian ini kita", belajar:"praktik membuat gerakan dan permainan dengan Scratch, tahap demi tahap",
+    notes:"Misi pertama selesai. Sekarang misi kedua: kita membuat program sendiri dengan Scratch, pelan-pelan tahap demi tahap."},
   {type:"mission", id:"f0", dur:4, title:"Misi 2, tahap 0: Kenali layar", head:"Misi 2: Kenali <span class=\"hl-g\">layar Scratch</span>", mid:"sc", stage:0, tid:"m-sc0", seconds:180, diagram:true,
     notes:"Buka Scratch bersama. Tunjukkan lima bagian layar: palet blok, area skrip, panggung, daftar tokoh, dan bendera hijau serta tombol stop. Bahasa bisa diganti lewat menu Settings, lalu Language. Tidak perlu akun. Beri waktu tiga menit."},
   {type:"mission", id:"f1", dur:8, title:"Misi 2, tahap 1: Gerak", head:"Tahap 1: Buat tokoh <span class=\"hl-b\">bergerak</span>", mid:"sc", stage:1, tid:"m-sc1", seconds:480,
@@ -2977,10 +3031,13 @@ const SLIDES = [
     notes:"Ini tahap tersulit untuk pemula: memindahkan blok ke dalam forever. Contohkan sekali. Ingatkan tombol stop merah untuk menghentikan. Kalau tokoh terbalik saat memantul, jelaskan itu normal."},
   {type:"mission", id:"f3", dur:8, title:"Misi 2, tahap 3: Bicara", head:"Tahap 3: Buat tokoh <span class=\"hl-o\">bicara</span>", mid:"sc", stage:3, tid:"m-sc3", seconds:480,
     notes:"Blok say harus ditempel sebelum forever. Kalau ditaruh sesudahnya tidak akan pernah dijalankan, karena forever tidak pernah selesai. Ini pelajaran urutan yang bagus."},
-  {type:"mission", id:"f4", dur:10, title:"Misi 2, tahap 4: Tantangan", head:"Tahap 4: <span class=\"hl-b\">Tantangan</span> bebas", mid:"sc", stage:4, tid:"m-sc4", seconds:600,
+  {type:"mission", id:"f4", dur:9, title:"Misi 2, tahap 4: Tantangan", head:"Tahap 4: <span class=\"hl-b\">Tantangan</span> bebas", mid:"sc", stage:4, tid:"m-sc4", seconds:600,
     notes:"Kelompok yang cepat mengganti latar dan menambah tokoh. Boleh menambah tantangan bonus: tokoh bergerak saat tombol panah ditekan. Ingatkan menyimpan hasil dan menunjukkannya ke Mas Ilyun."},
   // G. AI dan keselamatan
-  {type:"split", id:"g1", dur:4, title:"AI bisa salah dan keliru", head:"AI bisa <span class=\"hl-o\">keliru</span>, jadi <span class=\"hl-g\">cek dulu</span>", illu:"shield",
+  // G. Bagian 6
+  {type:"bab", id:"bab6", dur:1, title:"Bagian 6: AI dan keselamatan", bagian:{n:6, nama:"AI dan keselamatan", pendek:"Aman"}, icon:"shield-check", belajar:"menjaga data pribadi, kata sandi, dan adab memakai AI dengan benar",
+    notes:"Sebelum selesai, ada satu hal penting: cara memakai AI dan internet dengan aman dan sopan."},
+  {type:"split", id:"g1", dur:3, title:"AI bisa salah dan keliru", head:"AI bisa <span class=\"hl-o\">keliru</span>, jadi <span class=\"hl-g\">cek dulu</span>", illu:"shield",
     points:[["message-square-warning","Jawaban bisa salah tetapi terdengar meyakinkan","o"],["scale","Data berat sebelah membuat hasil tidak adil","b"],["search","Cek ke buku, guru, atau sumber lain","g"]],
     notes:"AI kadang memberi jawaban yang salah tetapi terdengar sangat yakin. Ini disebut halusinasi. Data yang berat sebelah juga membuat hasil tidak adil. Karena itu jawaban AI selalu dicek ke buku, guru, atau sumber terpercaya."},
   {type:"split", id:"g2", dur:3, title:"Jaga data pribadi", head:"Jaga <span class=\"hl-b\">data pribadi</span>", illu:"shield",
@@ -2995,12 +3052,15 @@ const SLIDES = [
   // H. Penutup
   {type:"pulse", id:"pulse", dur:2, title:"Cek paham", head:"Sudah <span class=\"hl-g\">paham</span>?", notes:"Minta setiap kelompok memilih Paham, Sedikit, atau Belum. Jika banyak yang memilih Belum, ulangi bagian yang paling sulit sebelum kuis juara."},
   {type:"ask", id:"ask", dur:3, title:"Kotak pertanyaan", head:"Kotak pertanyaan untuk <span class=\"hl-b\">Mas Ilyun</span>", notes:"Minta siswa mengetik pertanyaan. Pertanyaan masuk ke tab Tanya di remote dan belum tampil di layar. Pilih satu, tekan Tampilkan, jawab, lalu tekan Selesai."},
+  // H. Bagian 7
+  {type:"bab", id:"bab7", dur:1, title:"Bagian 7: Kuis juara dan penutup", bagian:{n:7, nama:"Kuis juara dan penutup", pendek:"Juara"}, icon:"star", awal:"Di bagian ini kita", belajar:"mengerjakan kuis juara lima soal, lalu mengisi umpan balik dan menutup dengan doa",
+    notes:"Bagian terakhir. Kita uji semua yang sudah dipelajari lewat kuis juara, lalu kita tutup dengan doa."},
   {type:"quiz", id:"kj1", dur:2, title:"Kuis juara 1", icon:"brain-circuit", label:"Kuis juara (1/5)", q:"AI belajar dari...", options:["Banyak contoh data","Tebakan acak","Kabel"], answer:0, why:"Jawabannya A!", seconds:20, teaches:["b3","b4"], notes:"AI belajar dari banyak contoh. Skor kuis juara menentukan peringkat akhir."},
   {type:"quiz", id:"kj2", dur:2, title:"Kuis juara 2", icon:"apple", label:"Kuis juara (2/5)", q:"AI dilatih hanya dengan foto apel merah. Saat melihat apel hijau, AI...", options:["Pasti benar","Bisa salah karena contohnya kurang beragam","Langsung rusak"], answer:1, why:"Jawabannya B!", seconds:30, teaches:["b8","g1"], notes:"Ingatkan contoh apel merah dan apel hijau."},
   {type:"quiz", id:"kj3", dur:2, title:"Kuis juara 3", icon:"repeat", label:"Kuis juara (3/5)", q:"Blok forever di Scratch artinya...", options:["Dijalankan sekali","Diulang terus menerus","Dihapus"], answer:1, why:"Jawabannya B!", seconds:20, teaches:["c4b","f2"], notes:"Forever berarti mengulang tanpa henti. Itu contoh pengulangan."},
   {type:"quiz", id:"kj4", dur:2, title:"Kuis juara 4", icon:"lock", label:"Kuis juara (4/5)", q:"Teman minta kata sandimu lewat chat. Kamu...", options:["Kirim saja","Kirim separuh","Tolak, dan beri tahu orang dewasa"], answer:2, why:"Jawabannya C!", seconds:20, teaches:["g2","g3"], notes:"Kata sandi adalah rahasia. Tolak dan beri tahu orang dewasa."},
   {type:"quiz", id:"kj5", dur:2, title:"Kuis juara 5", icon:"search", label:"Kuis juara (5/5)", q:"Jawaban AI terdengar meyakinkan. Sebaiknya kita...", options:["Langsung percaya","Cek dulu kebenarannya","Salin tanpa dibaca"], answer:1, why:"Jawabannya B!", seconds:20, teaches:["g1","g4"], notes:"Soal terakhir. Setelah ini kita lihat juara."},
-  {type:"winner", id:"winner", dur:3, title:"Juara", notes:"Umumkan juara dengan sopan dan beri tepuk tangan. Ingatkan bahwa semua sudah menang karena berani belajar. Konfeti dan tepuk tangan tampil singkat."},
+  {type:"winner", id:"winner", dur:2, title:"Juara", notes:"Umumkan juara dengan sopan dan beri tepuk tangan. Ingatkan bahwa semua sudah menang karena berani belajar. Konfeti dan tepuk tangan tampil singkat."},
   {type:"feedback", id:"fb", dur:3, title:"Umpan balik", head:"Bagaimana <span class=\"hl-g\">kegiatan</span> hari ini?", notes:"Minta setiap kelompok memberi bintang 1 sampai 5 dan satu kalimat saran lewat layar. Umpan balik tersimpan tanpa nama lengkap dan dipakai untuk memperbaiki pelatihan."},
   {type:"end", id:"end", dur:2, title:"Penutup", notes:"Ucapkan terima kasih dan Jazakumullah khairan. Bacakan doa penutup. Tunjukkan QR ke situs ngiliyun.my.id bagi yang ingin belajar lagi, dan sebut sumber belajar: Scratch dan Teachable Machine."}
 ];
@@ -3071,6 +3131,18 @@ function scratchDiagram(){
   <div class="scr-s"><b>3</b>Panggung<div class="scr-bar">${FLAG}<i class="stop"></i></div><small>bendera hijau dan stop merah</small></div>
   <div class="scr-t"><b>4</b>Tokoh dan latar</div></div>`;
 }
+/* ---------- bagian (bab) ---------- */
+const MULAI_MENIT = 8*60;   // acara mulai 08.00
+const BAB = SLIDES.map((s,i)=>s.type==="bab" ? i : -1).filter(i=>i>=0);
+const BTOT = BAB.length;
+const CUM = []; { let acc = 0; SLIDES.forEach(s=>{ CUM.push(acc); acc += s.dur || 0; }); }
+const bagianOf = i => BAB.filter(b=>b<=i).length;            // 0 = Pembuka
+const bagianNama = n => n===0 ? "Pembuka" : SLIDES[BAB[n-1]].bagian.nama;
+const bagianInfo = i => { const n = bagianOf(i); return {n, nama:bagianNama(n), total:BTOT}; };
+const bagianMulai = n => n===0 ? 0 : BAB[n-1];
+const bagianAkhir = n => n>=BTOT ? SLIDES.length-1 : BAB[n]-1;
+const bagianDur = n => { let t = 0; for(let i=bagianMulai(n); i<=bagianAkhir(n); i++) t += SLIDES[i].dur || 0; return t; };
+const jam = m => String(Math.floor(m/60)).padStart(2,"0") + "." + String(m%60).padStart(2,"0");
 const R = {
   hero: s => `<div class="twocol"><div class="txt">
       <span class="badge" style="align-self:flex-start;font-size:24px"><i class="dot"></i>PKBM Wina Kota Cirebon</span>
@@ -3114,6 +3186,8 @@ const R = {
     <div class="txt" style="align-items:flex-start;width:640px"><h2>Istirahat dulu <span class="hl-g">ya</span></h2><div class="backat badge" style="font-size:34px;padding:8px 24px">${IC("clock")}Lanjut pukul <b class="bt">--.--</b></div>
     <div class="card fact"><small>Tahukah kamu?</small><div class="ft">${FACTS[0]}</div></div><p class="backn">${DOA}</p></div></div>`,
   mission: s => missionHTML(s),
+  agenda: s => `<h2>${s.head}</h2><ol class="agl">${BAB.map((bi,k)=>{ const b = SLIDES[bi]; return `<li><span class="agn">${k+1}</span><span class="agi">${IC(b.icon)}</span><span class="agt">${b.bagian.nama}</span><span class="agm">${jam(MULAI_MENIT + CUM[bi])}</span><span class="agd">${bagianDur(k+1)} menit</span></li>`; }).join("")}</ol>`,
+  bab: s => { const n = s.bagian.n; return `<span class="badge b babtop">Bagian ${n} dari ${BTOT}</span><div class="babmain"><span class="babico">${IC(s.icon)}</span><h2>${s.bagian.nama}</h2></div><p class="babp">${s.awal || "Di bagian ini kita belajar:"} ${s.belajar}.</p><span class="badge o babdur">${IC("clock")}Sekitar ${bagianDur(n)} menit</span><ol class="stp">${BAB.map((bi,k)=>{ const c = k+1<n ? "done" : k+1===n ? "cur" : "nx"; return `<li class="${c}"><span class="sc">${c==="done" ? IC("check") : k+1}</span><span>${SLIDES[bi].bagian.pendek}</span></li>`; }).join("")}</ol>`; },
   code: s => `<h2>${s.head}</h2><div class="codewrap"><div class="ed"><div class="row pre">${s.presets.map((p,i)=>`<button class="btn alt" data-pre="${i}">${p[0]}</button>`).join("")}<button class="btn alt" data-pre="r">${IC("rotate-ccw")} Atur ulang</button></div><textarea id="codein" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
     <div class="pv"><div class="pvh">${IC("monitor-play")} Hasil</div><iframe id="codeout" sandbox="allow-scripts" title="Hasil kode"></iframe></div></div>`,
   winner: s => `<div class="titlerow">${ILLU.trophy()}<h2 id="winner">Semua hebat!</h2></div><div class="bcols" id="bcols"></div><p>Hari ini kalian sudah jadi <b>programmer muda</b>.</p>`,
@@ -3125,6 +3199,7 @@ const root = $("#stage");
 const DECK_HTML = SLIDES.map((s,i)=>`<section class="slide t-${s.type}" data-i="${i}">${R[s.type](s)}</section>`).join("");
 root.insertAdjacentHTML("beforeend", DECK_HTML);
 const slides = [...document.querySelectorAll(".slide")];
+$("#prog").innerHTML = Array.from({length:BTOT+1}, (_,k)=>`<i style="flex:${bagianAkhir(k)-bagianMulai(k)+1}"><b></b></i>`).join("");
 
 let current = 0, players = [], groups = [], hostKey = "", lastSeq = null, sd = null, mode = "hp", revealedSet = new Set();
 let cfg = {bg:true, mute:false}, tmv = null, tmAt = 0;
@@ -3218,8 +3293,8 @@ async function publish(){
       else if(s.type==="mission") body = {type:"mission", tid:s.tid, dur:s.seconds, mid:s.mid, stage:s.stage};
       else if(s.type==="break") body = {type:"break", tid:s.tid, dur:s.seconds};
       else if(["ask","pulse","feedback","winner"].includes(s.type)) body = {type:s.type};
-      await api({action:"slide", sid:s.id, ...body});
-      await api({action:"cur", i:idx, n:SLIDES.length, title:s.title, type:s.type, notes:s.notes});
+      await api({action:"slide", sid:s.id, bagian:bagianInfo(idx), ...body});
+      await api({action:"cur", i:idx, n:SLIDES.length, title:s.title, type:s.type, notes:s.notes, bagian:bagianInfo(idx), bagianList:BAB.map((bi,k)=>({i:bi, n:k+1, nama:bagianNama(k+1)}))});
     }while(pubAgain);
   }catch(e){ pubAgain = false; }
   pubBusy = false;
@@ -3277,7 +3352,13 @@ function show(n){
   current = Math.max(0, Math.min(slides.length-1, n));
   slides.forEach((s,i)=>s.classList.toggle("on", i===current));
   $("#num").innerHTML = `<b>${String(current+1).padStart(2,"0")}</b> / ${slides.length}`;
-  $("#prog").style.width = ((current+1)/slides.length*100) + "%";
+  { const bi = bagianInfo(current);
+    $("#bgchip").textContent = bi.n===0 ? "Pembuka" : "Bagian " + bi.n + ": " + bi.nama;
+    $("#prog").querySelectorAll("i").forEach((seg,k)=>{
+      const a0 = bagianMulai(k), a1 = bagianAkhir(k), n = a1-a0+1;
+      seg.classList.toggle("cur", k===bi.n);
+      seg.firstChild.style.width = (current>a1 ? 100 : current<a0 ? 0 : (current-a0+1)/n*100) + "%";
+    }); }
   const d = SLIDES[current];
   $("#ctl").querySelector("[data-cmd=reveal]").hidden = d.type!=="quiz";
   $("#ctl").querySelector("[data-cmd=timer]").hidden = !(d.type==="quiz" || d.tid);
@@ -3548,6 +3629,7 @@ function command(c){
   else if(c==="prev") show(current-1);
   else if(c==="reveal") reveal();
   else if(c==="party") party(true);
+  else if(/^goto:\d+$/.test(c)) show(parseInt(c.slice(5), 10));
   else if(c==="konf-kecil" || c==="konf-sedang" || c==="konf-besar") konfeti(c.slice(5));
   else if(["timer","timerreset","lock","pulse","train"].includes(c)) return;
   else if(!running && SLIDES[current].type==="game"){
