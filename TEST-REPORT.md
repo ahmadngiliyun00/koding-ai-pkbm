@@ -218,3 +218,5 @@ Bagian (uji `bab.mjs`, `bab2.mjs`):
 - `ritme-lint`: LULUS (66 slide, 14 kuis, 210 menit, tambahan pemeriksaan bab dan agenda). `overflow-lint`: BERSIH di 5 ukuran termasuk 1280x720, 1440x900, dan 1920x1080, nol error konsol.
 
 Regresi: suite lama 28 dari 28 lulus, G1 sampai G18 14 lulus, 0 gagal (dua error konsol CSP di G12 disengaja). Smoke test produksi dijalankan setelah deploy (lihat bawah bila ditambahkan).
+
+Smoke test produksi setelah dua deploy v1.2.1 (konfeti, lalu bagian): 24 lulus, 0 gagal. Sesi produksi dibiarkan bersih (label latihan, mode HP, 0 pemain). Cadangan server: koding-20261212-075354 dan koding-20261212-080530.
