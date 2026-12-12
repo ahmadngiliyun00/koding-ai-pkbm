@@ -16,3 +16,5 @@ Dicatat selama pengerjaan mandiri (Mas Ilyun tidur). Setiap keputusan penting be
 12. **Kuis juara tetap lima soal berurutan** sebagai satu-satunya pengecualian ritme, didahului lebih dari tiga slide materi (g1 sampai g4).
 13. **Total durasi 210 menit** dihitung dari properti `dur` setiap slide (diperiksa oleh `tools/ritme-lint.mjs`). Pembagian segmen berbeda dari kerangka (misalnya Koding 49 menit) karena jumlah slide materi.
 14. **Tanpa Kartu Jawaban ABC dan PDF kartu misi tanpa kamera** bila waktu tidak cukup (lihat BACA-DULU.md untuk status akhir).
+15. **Konfeti v1.2.1 memakai worker dan pemudaran.** Kanvas memakai `useWorker:true` supaya ringan di laptop 2 core, jadi isinya tidak bisa dibaca lewat `getContext`. Uji G5 diubah dan kebersihan diukur lewat tangkapan layar (`tools/build/pw/konfeti.mjs`, `kfan.py`). Karena umur partikel dihitung dalam bingkai, bingkai yang lambat memperpanjang tampilan, maka kanvas dipudarkan 0,7 detik lalu dibersihkan pada waktu tetap (8,8 detik untuk besar, 4,2 untuk sedang). `ticks` hujan dibuat 300 (spesifikasi menyebut 500) karena 500 membuat partikel masih terlihat lewat detik 9.
+

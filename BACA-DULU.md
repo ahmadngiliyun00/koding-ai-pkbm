@@ -1,5 +1,16 @@
 # Baca dulu, Mas Ilyun
 
+## v1.2.1: konfeti diperbaiki
+- **Yang berubah:** konfeti lebih besar, lebih lama, dan beruntun. Preset `besar` (papan juara dan tombol Meriah) berjalan sekitar 8,8 detik: gantian kanan dan kiri 6 kali, ledakan besar dua sisi, hujan dari atas, penutup beruntun, lalu ledakan terakhir. Preset `sedang` (jawaban benar dibuka, misi selesai, tepuk tangan bersama) sekitar 3 detik. Preset `kecil` (HP peserta) sekitar 2 detik. Tepuk tangan deck sekarang 7,5 detik agar selaras.
+- **Nilai akhir (deck):** `scalar` = lebar layar dibagi 700, dibatasi 1,8 sampai 3,2 (layar 1920 sekitar 2,7). `ticks` 420, `particleCount` 100 per ledakan, kecepatan awal 62. HP: `scalar` lebar dibagi 240 (1,5 sampai 2,2), `ticks` 220, 60 partikel.
+- **Tempat mengubah:** satu berkas `vendor/konfeti-preset.js` (objek `KONFETI_ATUR` untuk ukuran dan jumlah, `KONFETI_JADWAL` untuk urutan, `KONFETI_WARNA` untuk warna), berisi komentar tiap nilai.
+- **Cara mencoba:** di deck tekan `K` (besar) atau `Shift+K` (sedang). Di remote, tab Kontrol, kartu "Uji konfeti" (Kecil, Sedang, Besar). Atau buka `deck.html?konfeti=besar` dan `index.html?konfeti=kecil`. Semua hanya efek, tidak mengubah skor.
+- **Aman:** pertunjukan baru membatalkan yang lama (tidak bertumpuk), kanvas dipudarkan lalu dibersihkan di akhir, dan tombol tetap bisa dipakai saat konfeti berjalan.
+- **Lembar kontak (tidak ikut git dan deploy):** `laporan-visual/konfeti-besar.jpg`, `laporan-visual/konfeti-sedang.jpg`, `laporan-visual/konfeti-kecil-hp.jpg`.
+- **Cadangan:** tag git `v1.2-good`, kembali dengan `./rollback.sh v1.2-good`.
+
+---
+
 Versi 1.2 sudah terdeploy dan teruji. Satu halaman ini ringkasannya.
 
 ## Alamat uji

@@ -95,6 +95,7 @@ REMOTE_BODY = """
       <button class="btn alt" data-cfg="mute" id="b-mute">{{i:volume-2}}<span>Suara deck</span></button>
       <button class="btn alt" data-cfg="bg" id="b-bg">{{i:sparkles}}<span>Latar bergerak</span></button>
     </div>
+    <div class="card" style="margin-top:10px"><small>Uji konfeti (hanya efek, tidak mengubah skor)</small><div class="row3"><button class="btn alt" data-cmd="konf-kecil"><span>Kecil</span></button><button class="btn alt" data-cmd="konf-sedang"><span>Sedang</span></button><button class="btn alt" data-cmd="konf-besar"><span>Besar</span></button></div></div>
     <div class="msgrow" id="msgrow"><input id="msgtext" maxlength="80" placeholder="Pesan singkat (maks 80 huruf)"><button class="btn" id="msgsend">Kirim</button></div>
     <div class="card modecard"><div class="t"><b>Mode HP siswa</b><span id="modetxt">-</span></div><button class="btn" id="modebtn">-</button></div>
     <div class="card"><small>Alamat dan kode sesi</small><div style="display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap"><span class="codeb" id="code">----</span><button class="btn alt" id="copy" style="flex-direction:row;min-height:52px;padding:0 16px">{{i:copy}}<span>Salin tautan</span></button></div></div>

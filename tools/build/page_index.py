@@ -122,6 +122,7 @@ INDEX_BODY = """
 <div class="status" id="status"></div>
 <div id="react" hidden></div>
 <script src="vendor/confetti.browser.min.js"></script>
+<script src="vendor/konfeti-preset.js"></script>
 """
 
 INDEX_JS = r"""
@@ -137,16 +138,9 @@ const cfEl = document.createElement("canvas");
 cfEl.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50";
 cfEl.setAttribute("aria-hidden", "true");
 document.body.append(cfEl);
-const cf = (typeof confetti==="function") ? confetti.create(cfEl, {resize:true, useWorker:false, disableForReducedMotion:true}) : null;
-const COL = ["#15803D","#1D4ED8","#F97316","#0B1B3A","#FBBF24"];
-function burst(big){
-  if(!cf) return;
-  cf({particleCount:big ? 110 : 45, spread:big ? 110 : 70, origin:{y:.35}, colors:COL, scalar:.9, ticks:150});
-  if(big){
-    setTimeout(()=>cf({particleCount:60, angle:60, spread:60, origin:{x:0,y:.75}, colors:COL, ticks:150}), 250);
-    setTimeout(()=>cf({particleCount:60, angle:120, spread:60, origin:{x:1,y:.75}, colors:COL, ticks:150}), 250);
-  }
-}
+const KF = (typeof buatKonfeti==="function") ? buatKonfeti(cfEl, "hp") : null;
+function burst(){ if(KF) KF.mainkan("kecil"); }
+{ const kq = new URLSearchParams(location.search).get("konfeti"); if(kq) setTimeout(()=>{ if(KF) KF.mainkan(kq); }, 800); }
 let AC = null, sfx = false;
 function ting(freqs){
   if(!sfx) return;

@@ -8,7 +8,7 @@ const GUARD = "<?php exit; ?>\n";
 const MAX_PLAYERS = 60;
 const MAX_BODY = 8000;
 const REACTIONS = ['👏', '🔥', '😂', '❤️', '🤯'];
-const COMMANDS = ['next', 'prev', 'reveal', 'party', 'timer', 'timerreset', 'train', 'L', 'R', 'U', 'D', 'run', 'undo', 'level', 'lock', 'pulse'];
+const COMMANDS = ['next', 'prev', 'reveal', 'party', 'konf-kecil', 'konf-sedang', 'konf-besar', 'timer', 'timerreset', 'train', 'L', 'R', 'U', 'D', 'run', 'undo', 'level', 'lock', 'pulse'];
 const MAX_EVENTS = 4000;
 const BAD_WORDS = [
     'anjing', 'anjir', 'babi', 'bangsat', 'bajingan', 'brengsek', 'kampret', 'kontol', 'memek', 'ngentot',

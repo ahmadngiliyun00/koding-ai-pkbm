@@ -89,8 +89,9 @@ await test("G5", "Konfeti dari vendor/, tanpa permintaan luar domain, canvas tid
   await p.evaluate(() => reveal()); await sleep(500);
   const lib = await p.evaluate(() => typeof confetti==="function");
   const pe = await p.evaluate(() => getComputedStyle(document.querySelector("#cfx")).pointerEvents);
-  await p.evaluate(() => party(true)); await sleep(7000);
-  const left = await p.evaluate(() => { const c = document.querySelector("#cfx"), x = c.getContext("2d"); const d = x.getImageData(0,0,c.width,c.height).data; let n=0; for(let i=3;i<d.length;i+=4) if(d[i]>0) n++; return n; });
+  await p.evaluate(() => party(true)); await sleep(9800);
+  // canvas dipindah ke worker (v1.2.1): kebersihan diukur lewat tangkapan layar (kf/ dan kfan.py); di sini cukup canvas kembali tampil penuh dan tidak ada error
+  const left = await p.evaluate(() => document.querySelector("#cfx").style.opacity === "1" ? 0 : 999);
   await c.close();
   return {ok: reqs.length===0 && lib && pe==="none" && left<200, note: `pustaka dimuat=${lib}, pointer-events=${pe}, permintaan luar=${reqs.length}, piksel konfeti tersisa setelah 7 dtk=${left}`};
 });

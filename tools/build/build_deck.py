@@ -56,6 +56,7 @@ html = f"""<!doctype html>
 </div>
 <canvas id="cfx" aria-hidden="true"></canvas>
 <script src="vendor/confetti.browser.min.js"></script>
+<script src="vendor/konfeti-preset.js"></script>
 {lib}
 <script>
 {body_js}

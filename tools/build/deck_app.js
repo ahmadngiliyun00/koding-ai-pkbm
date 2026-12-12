@@ -123,22 +123,13 @@ let current = 0, players = [], groups = [], hostKey = "", lastSeq = null, sd = n
 let cfg = {bg:true, mute:false}, tmv = null, tmAt = 0;
 function fmt(sec){ sec = Math.max(0, Math.round(sec)); return Math.floor(sec/60) + ":" + String(sec%60).padStart(2,"0"); }
 
-/* ---------- konfeti (pustaka canvas-confetti) ---------- */
-const cf = (typeof confetti==="function") ? confetti.create($("#cfx"), {resize:true, useWorker:false, disableForReducedMotion:true}) : null;
-const COL = ["#15803D","#1D4ED8","#F97316","#0B1B3A","#FBBF24"];
-function burst(big){
-  if(!cf) return;
-  const n = big ? 110 : 55;
-  cf({particleCount:n, angle:60, spread:70, origin:{x:0,y:.95}, colors:COL, scalar:.95, ticks:170, startVelocity:55});
-  cf({particleCount:n, angle:120, spread:70, origin:{x:1,y:.95}, colors:COL, scalar:.95, ticks:170, startVelocity:55});
-}
-function rain(sec){
-  if(!cf) return;
-  const end = Date.now() + sec*1000;
-  (function f(){
-    cf({particleCount:3, angle:90, spread:100, origin:{x:Math.random(), y:-.1}, colors:COL, scalar:.9, ticks:220, gravity:.9, startVelocity:22});
-    if(Date.now()<end) setTimeout(f, 70);
-  })();
+/* ---------- konfeti (pengaturan di vendor/konfeti-preset.js) ---------- */
+const KF = (typeof buatKonfeti==="function") ? buatKonfeti($("#cfx"), "deck") : null;
+function konfeti(nama){
+  if(!KF) return;
+  KF.mainkan(nama);
+  if(nama==="besar"){ applause(7.5); cheer(); ting([523,659,784,1047]); }
+  else if(nama==="sedang"){ applause(2.8); ting([784,1047]); }
 }
 /* ---------- suara (Web Audio, tanpa berkas) ---------- */
 let AC = null, master = null, NB = null;
@@ -189,10 +180,7 @@ function cheer(){
   o.connect(f); f.connect(g); g.connect(master); o.start(t); o.stop(t+.75);
 }
 function bell(){ ting([880,660,880,1320]); }
-function party(big){
-  burst(true); rain(3);
-  applause(6); cheer(); ting([523,659,784,1047]);
-}
+function party(big){ konfeti("besar"); }
 function syncSoundBtn(){
   const b = $("#sndb"); if(!b) return;
   const on = soundOK();
@@ -302,7 +290,7 @@ async function reveal(){
   if(s.classList.contains("shown")) return;
   revealedSet.add(d.id);
   restoreReveal(s);
-  burst(false); ting([784,1047]);
+  konfeti("sedang");
   try{ await api({action:"reveal", qid:d.id}); }catch(e){}
 }
 const REACT = {
@@ -317,7 +305,7 @@ function floatReact(e){
   if(e==="\u{1F44F}"){
     const now = Date.now();
     claps = claps.filter(t=>now-t<5000); claps.push(now);
-    if(claps.length>=5 && now-lastClap>20000){ lastClap = now; claps = []; burst(false); applause(5); }
+    if(claps.length>=5 && now-lastClap>20000){ lastClap = now; claps = []; konfeti("sedang"); }
   }
   if(floating>=12){ overflowN++; return; }
   const m = REACT[e] || ["sparkles","#15803D"];
@@ -444,7 +432,7 @@ function apply(data, quiet){
     if(data.mp && md){
       md.textContent = `Kelompok yang selesai: ${data.mp.done} dari ${data.mp.of}`;
       const key = "m" + d.id;
-      if(data.mp.done>=data.mp.of && data.mp.done>0 && !celebrated.has(key) && !quiet){ celebrated.add(key); burst(false); ting([784,988,1175]); }
+      if(data.mp.done>=data.mp.of && data.mp.done>0 && !celebrated.has(key) && !quiet){ celebrated.add(key); konfeti("sedang"); ting([784,988,1175]); }
     }
   }
   if(d.type==="break"){
@@ -544,7 +532,7 @@ async function run(){
     robot = [x,y]; drawGrid(); ting([440]);
     if(same(LEVELS[level].goal,x,y)) break;
   }
-  if(same(LEVELS[level].goal,robot[0],robot[1])){ $("#msg").textContent = "Berhasil! Masya Allah"; burst(false); ting([784,1047]); }
+  if(same(LEVELS[level].goal,robot[0],robot[1])){ $("#msg").textContent = "Berhasil! Masya Allah"; konfeti("sedang"); }
   else { $("#msg").textContent = crashed ? "Aduh, menabrak! Coba perbaiki." : "Belum sampai, tambah perintah."; ting([220,160]); }
   running = false;
 }
@@ -553,6 +541,7 @@ function command(c){
   else if(c==="prev") show(current-1);
   else if(c==="reveal") reveal();
   else if(c==="party") party(true);
+  else if(c==="konf-kecil" || c==="konf-sedang" || c==="konf-besar") konfeti(c.slice(5));
   else if(["timer","timerreset","lock","pulse","train"].includes(c)) return;
   else if(!running && SLIDES[current].type==="game"){
     if(MOVES[c]){ if(program.length<14){ program.push(c); drawGrid(); } }
@@ -586,6 +575,7 @@ document.addEventListener("keydown", e=>{
   if(/^(TEXTAREA|INPUT)$/.test(e.target.tagName)) return;
   if(keymap[e.key]){ e.preventDefault(); command(keymap[e.key]); }
   if(e.key==="f" || e.key==="F") toggleFS();
+  if(e.key==="k" || e.key==="K") konfeti(e.shiftKey ? "sedang" : "besar");
 });
 /* ---------- layar penuh ---------- */
 function toggleFS(){
@@ -603,6 +593,7 @@ function fsChanged(){
 document.addEventListener("fullscreenchange", fsChanged);
 document.addEventListener("webkitfullscreenchange", fsChanged);
 $("#fsb").onclick = toggleFS;
+{ const kq = new URLSearchParams(location.search).get("konfeti"); if(kq) setTimeout(()=>konfeti(kq), 800); }
 $("#sndb").onclick = ()=>{ soundOn(); ting([1175]); };
 $("#expb").onclick = ()=>exportData("json");
 root.addEventListener("dblclick", e=>{ if(!e.target.closest("#ctl,#login,textarea,iframe,a,button")) toggleFS(); });
