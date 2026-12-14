@@ -5,6 +5,7 @@ Alamat produksi: `https://save.ngiliyun.my.id/koding/`. Semua tautan memakai ala
 Server: VPS `raptor-vps`, nginx lewat aaPanel, PHP-FPM 8.3. Folder situs: `/www/wwwroot/save.ngiliyun.my.id/koding/`.
 
 ## Cara unggah (skrip)
+- Sekali saja: buat berkas `.deploy.env` (tidak ikut git dan tidak diunggah) berisi `HOST=pengguna@alamat-server`. Dipakai oleh `deploy.sh`, `rollback.sh`, dan `tools/smoke-prod.sh`.
 - `./deploy.sh` : membuat cadangan folder tujuan di `/root/koding-backups/`, lalu rsync. Tidak pernah menimpa `config.php`, `data.php`, dan `db.json.php`.
 - `./rollback.sh` : pulihkan dari cadangan terakhir. `./rollback.sh v1.1-good` : pulihkan dari tag git.
 - Berkas `.md`, `tools/`, `analysis/`, `test-screenshots/`, `laporan-visual/`, dan `misi-assets/bentuk/` (hanya `bentuk.zip` yang diunggah) tidak ikut terunggah.

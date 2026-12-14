@@ -2,7 +2,9 @@
 # Smoke test produksi. Kunci host dibaca dari server lewat ssh dan tidak pernah dicetak.
 # Pakai: tools/smoke-prod.sh [alamat-dasar]
 BASE="${1:-https://save.ngiliyun.my.id/koding}"
-HOST="${HOST:-root@193.168.195.87}"
+HERE="$(cd "$(dirname "$0")/.." && pwd)"
+[ -f "$HERE/.deploy.env" ] && . "$HERE/.deploy.env"
+: "${HOST:?isi HOST di .deploy.env, contoh: HOST=pengguna@alamat-server}"
 KEY="$(ssh "$HOST" "grep -o \"'[^']*'\" /www/wwwroot/save.ngiliyun.my.id/koding/config.php | head -1 | tr -d \"'\"")"
 [ -n "$KEY" ] || { echo "kunci tidak terbaca"; exit 2; }
 ok=0; bad=0

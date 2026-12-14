@@ -4,7 +4,9 @@ config.php
 data.php
 db.json*
 laporan-visual/
+hasil
 node_modules/
 test-output/
 test-screenshots/
 .last-backup
+.deploy.env
